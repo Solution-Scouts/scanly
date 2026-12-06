@@ -1,0 +1,1099 @@
+(() => {
+  const app = document.getElementById('app');
+  const modalBg = document.getElementById('modal-bg');
+  const modalBox = document.getElementById('modal-box');
+
+  const state = {
+    lang: localStorage.getItem('scanly_admin_lang') || 'ar',
+    user: null,
+    restaurants: [],
+    currentRestId: null,
+    restData: null,
+    tab: 'menu',
+    catFilter: 'all',
+    search: '',
+    network: { ips: [], port: 3500 },
+  };
+
+  const T = {
+    ar: {
+      adminTitle: 'Scanly Admin — لوحة التحكم',
+      loginSub: 'سجّل دخولك لإدارة المنيو والأسعار والـ QR',
+      username: 'اسم المستخدم',
+      password: 'كلمة المرور',
+      loginBtn: 'دخول',
+      demoQuick: 'دخول سريع للتجربة:',
+      superAdmin: '⚡ Scanly Super Admin',
+      logout: 'تسجيل خروج',
+      exit: 'خروج',
+      restaurantsCount: '🏢 المطاعم والكافيهات',
+      totalProds: '🍽️ إجمالي المنتجات',
+      totalScans: '📱 إجمالي مسحات الـ QR',
+      restaurants: 'المطاعم والكافيهات',
+      addRestBtn: '+ إضافة مطعم / منيو جديد',
+      catsShort: 'تصنيف',
+      prodsShort: 'صنف',
+      scansShort: 'اسكان',
+      restAdmin: 'أدمن المطعم',
+      manageMenu: '⚙️ إدارة المنيو',
+      viewMenu: '👁️ المنيو',
+      confirmDelRest: 'هل أنت متأكد من حذف هذا المطعم وكل منتجاته؟',
+      restDeleted: 'تم حذف المطعم',
+      newRestTitle: '➕ إنشاء مطعم / منيو جديد',
+      restNameAr: 'اسم المطعم (عربي)',
+      restNameEn: 'الاسم (إنجليزي)',
+      slugLabel: 'الرابط الثابت (Slug بالإنجليزي بدون مسافات)',
+      ownerUser: 'اسم مستخدم الأدمن',
+      ownerPass: 'كلمة مرور الأدمن',
+      primaryColor: 'اللون الأساسي',
+      accentColor: 'لون التمييز',
+      waOptional: 'رقم الواتساب للطلبات (اختياري)',
+      cancel: 'إلغاء',
+      createRestBtn: 'إنشاء المطعم والمنيو',
+      restCreated: 'تم إنشاء المطعم بنجاح',
+      backToRests: '← المطاعم',
+      previewMenu: '📱 معاينة المنيو',
+      statCats: '📂 التصنيفات',
+      statProds: '🍽️ المنتجات',
+      statAvail: '✅ متاح حالياً',
+      statScans: '📱 مسحات الـ QR',
+      tabMenu: '🍽️ المنيو والأسعار',
+      tabQr: '📱 كود الـ QR والطباعة',
+      tabSettings: '🎨 الهوية والإعدادات',
+      categories: '📂 التصنيفات',
+      addCat: '+ تصنيف جديد',
+      productsAndPrices: '🍔 المنتجات والأسعار',
+      addProd: '+ إضافة منتج',
+      searchProd: 'ابحث عن منتج...',
+      allCats: 'كل التصنيفات',
+      availOn: '✓ متاح',
+      availOff: '✕ مخلص',
+      edit: '✏️ تعديل',
+      noProds: 'لا توجد منتجات',
+      confirmDelCat: 'حذف التصنيف سيحذف كل المنتجات بداخله. متأكد؟',
+      catDeleted: 'تم حذف التصنيف',
+      statusUpdated: 'تم تحديث الحالة',
+      confirmDelProd: 'حذف هذا المنتج؟',
+      prodDeleted: 'تم حذف المنتج',
+      editCat: 'تعديل التصنيف',
+      newCat: 'إضافة تصنيف جديد',
+      nameAr: 'الاسم (عربي)',
+      nameEn: 'الاسم (إنجليزي)',
+      iconLabel: 'الأيقونة (إيموجي)',
+      sortLabel: 'الترتيب',
+      save: 'حفظ',
+      catSaved: 'تم حفظ التصنيف',
+      addCatFirst: 'أضف تصنيفاً أولاً',
+      editProd: 'تعديل المنتج',
+      newProd: 'إضافة منتج جديد',
+      catLabel: 'التصنيف',
+      badgeLabel: 'الشارة',
+      badgeNone: 'بدون',
+      badgePop: '🔥 الأكثر طلباً',
+      badgeNew: '✨ جديد',
+      badgeSpicy: '🌶️ حار',
+      prodNameAr: 'اسم المنتج (عربي)',
+      descAr: 'الوصف (عربي)',
+      descEn: 'الوصف (إنجليزي)',
+      prodImgLabel: '📷 صورة المنتج (رفع من الجهاز أو رابط مباشر)',
+      imgUrlPh: 'أو الصق رابط صورة https://...',
+      delImg: 'حذف الصورة',
+      variantsTitle: 'الأحجام والأسعار',
+      addVariant: '+ حجم آخر',
+      sizeArPh: 'الحجم عربي',
+      sizeEnPh: 'Size EN',
+      pricePh: 'السعر',
+      saveProd: 'حفظ المنتج',
+      imgUploaded: 'تم رفع الصورة وضغطها بنجاح',
+      prodSaved: 'تم حفظ المنتج',
+      scanPrompt: 'امسح الكود لمشاهدة المنيو 📱',
+      qrTitle: '🔗 رابط المنيو وكود الـ QR الثابت',
+      qrDesc: 'هذا الرابط وكود الـ QR ثابتان تماماً. يمكنك تعديل الأسعار وإضافة أو إخفاء المنتجات في أي وقت دون الحاجة لإعادة طباعة الـ QR.',
+      qrUrlLabel: 'الرابط داخل الـ QR',
+      printPoster: '🖨️ طباعة البوستر',
+      downloadSvg: '⬇️ تحميل SVG',
+      copyLink: '📋 نسخ الرابط',
+      linkCopied: 'تم نسخ الرابط',
+      wifiTip: '💡 تم استخدام عنوان الشبكة المحلية',
+      wifiTipEnd: 'تلقائياً لكي يعمل الـ QR عند مسحه من الموبايل على نفس الواي فاي.',
+      settingsTitle: '🎨 الهوية البصرية وإعدادات المطعم',
+      tagAr: 'الوصف المختصر (عربي)',
+      tagEn: 'الوصف المختصر (إنجليزي)',
+      curAr: 'العملة (عربي)',
+      curEn: 'العملة (إنجليزي)',
+      waLabel: 'رقم الواتساب (مثال: 2010xxxxxxxx)',
+      waEnableLabel: 'تفعيل الطلب عبر واتساب',
+      waOn: 'مفعّل (منيو + سلة واتساب)',
+      waOff: 'معطّل (عرض المنيو فقط)',
+      wifiName: 'اسم الواي فاي للضيوف',
+      wifiPass: 'باسورد الواي فاي',
+      addrAr: 'العنوان (عربي)',
+      addrEn: 'العنوان (إنجليزي)',
+      logoLabel: 'شعار المطعم (Logo)',
+      saveChanges: '💾 حفظ التعديلات',
+      logoUploaded: 'تم رفع الشعار',
+      settingsSaved: 'تم حفظ الإعدادات',
+      langSwitch: 'English',
+    },
+    en: {
+      adminTitle: 'Scanly Admin — Dashboard',
+      loginSub: 'Sign in to manage your digital menu, prices & QR',
+      username: 'Username',
+      password: 'Password',
+      loginBtn: 'Sign In',
+      demoQuick: 'Quick Demo Login:',
+      superAdmin: '⚡ Scanly Super Admin',
+      logout: 'Logout',
+      exit: 'Logout',
+      restaurantsCount: '🏢 Restaurants & Cafes',
+      totalProds: '🍽️ Total Products',
+      totalScans: '📱 Total QR Scans',
+      restaurants: 'Restaurants & Cafes',
+      addRestBtn: '+ Add New Restaurant / Menu',
+      catsShort: 'categories',
+      prodsShort: 'items',
+      scansShort: 'scans',
+      restAdmin: 'Admin user',
+      manageMenu: '⚙️ Manage Menu',
+      viewMenu: '👁️ Menu',
+      confirmDelRest: 'Delete this restaurant and all its products?',
+      restDeleted: 'Restaurant deleted',
+      newRestTitle: '➕ Create New Restaurant / Menu',
+      restNameAr: 'Restaurant Name (Arabic)',
+      restNameEn: 'Name (English)',
+      slugLabel: 'Permanent Slug (English, no spaces)',
+      ownerUser: 'Admin Username',
+      ownerPass: 'Admin Password',
+      primaryColor: 'Primary Color',
+      accentColor: 'Accent Color',
+      waOptional: 'WhatsApp Number for Orders (optional)',
+      cancel: 'Cancel',
+      createRestBtn: 'Create Restaurant & Menu',
+      restCreated: 'Restaurant created',
+      backToRests: '← Restaurants',
+      previewMenu: '📱 Preview Menu',
+      statCats: '📂 Categories',
+      statProds: '🍽️ Products',
+      statAvail: '✅ Available',
+      statScans: '📱 QR Scans',
+      tabMenu: '🍽️ Menu & Prices',
+      tabQr: '📱 QR Code & Print',
+      tabSettings: '🎨 Branding & Settings',
+      categories: '📂 Categories',
+      addCat: '+ New Category',
+      productsAndPrices: '🍔 Products & Prices',
+      addProd: '+ Add Product',
+      searchProd: 'Search products...',
+      allCats: 'All Categories',
+      availOn: '✓ Available',
+      availOff: '✕ Sold Out',
+      edit: '✏️ Edit',
+      noProds: 'No products found',
+      confirmDelCat: 'Deleting this category will delete all products inside it. Continue?',
+      catDeleted: 'Category deleted',
+      statusUpdated: 'Status updated',
+      confirmDelProd: 'Delete this product?',
+      prodDeleted: 'Product deleted',
+      editCat: 'Edit Category',
+      newCat: 'Add New Category',
+      nameAr: 'Name (Arabic)',
+      nameEn: 'Name (English)',
+      iconLabel: 'Icon (Emoji)',
+      sortLabel: 'Sort Order',
+      save: 'Save',
+      catSaved: 'Category saved',
+      addCatFirst: 'Please add a category first',
+      editProd: 'Edit Product',
+      newProd: 'Add New Product',
+      catLabel: 'Category',
+      badgeLabel: 'Badge',
+      badgeNone: 'None',
+      badgePop: '🔥 Popular',
+      badgeNew: '✨ New',
+      badgeSpicy: '🌶️ Spicy',
+      prodNameAr: 'Product Name (Arabic)',
+      descAr: 'Description (Arabic)',
+      descEn: 'Description (English)',
+      prodImgLabel: '📷 Product Image (Upload or Direct URL)',
+      imgUrlPh: 'Or paste image URL https://...',
+      delImg: 'Remove Image',
+      variantsTitle: 'Sizes & Prices',
+      addVariant: '+ Add Size',
+      sizeArPh: 'Size AR',
+      sizeEnPh: 'Size EN',
+      pricePh: 'Price',
+      saveProd: 'Save Product',
+      imgUploaded: 'Image compressed & uploaded',
+      prodSaved: 'Product saved',
+      scanPrompt: 'Scan to view the menu 📱',
+      qrTitle: '🔗 Permanent Menu Link & QR Code',
+      qrDesc: 'This link and QR code never change. Update prices, products, or availability anytime without reprinting the QR.',
+      qrUrlLabel: 'URL inside QR',
+      printPoster: '🖨️ Print Poster',
+      downloadSvg: '⬇️ Download SVG',
+      copyLink: '📋 Copy Link',
+      linkCopied: 'Link copied',
+      wifiTip: '💡 Local Wi-Fi address',
+      wifiTipEnd: 'was used automatically so phones on the same Wi-Fi can scan it.',
+      settingsTitle: '🎨 Branding & Restaurant Settings',
+      tagAr: 'Tagline (Arabic)',
+      tagEn: 'Tagline (English)',
+      curAr: 'Currency (Arabic)',
+      curEn: 'Currency (English)',
+      waLabel: 'WhatsApp Number (e.g. 2010xxxxxxxx)',
+      waEnableLabel: 'WhatsApp Ordering',
+      waOn: 'Enabled (Menu + WhatsApp Cart)',
+      waOff: 'Disabled (View-Only Menu)',
+      wifiName: 'Guest Wi-Fi Name',
+      wifiPass: 'Wi-Fi Password',
+      addrAr: 'Address (Arabic)',
+      addrEn: 'Address (English)',
+      logoLabel: 'Restaurant Logo',
+      saveChanges: '💾 Save Changes',
+      logoUploaded: 'Logo uploaded',
+      settingsSaved: 'Settings saved',
+      langSwitch: 'عربي',
+    },
+  };
+
+  const t = k => T[state.lang][k] || k;
+  const L = (obj, field) => (state.lang === 'en' ? obj[`${field}_en`] || obj[`${field}_ar`] : obj[`${field}_ar`] || obj[`${field}_en`]) || '';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function applyDocLang() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('adminTitle');
+  }
+
+  function toggleLang(rerenderFn) {
+    state.lang = state.lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('scanly_admin_lang', state.lang);
+    applyDocLang();
+    rerenderFn();
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, {
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      ...opts,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Error');
+    return data;
+  }
+
+  function openModal(html) {
+    modalBox.innerHTML = html;
+    modalBg.classList.add('open');
+    modalBg.onclick = e => { if (e.target === modalBg) closeModal(); };
+  }
+  function closeModal() {
+    modalBg.classList.remove('open');
+  }
+
+  async function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function compressImage(file, maxDim = 900) {
+    if (file.type === 'image/svg+xml') return readFileAsDataUrl(file);
+    const rawUrl = await readFileAsDataUrl(file);
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => resolve(rawUrl);
+      img.src = rawUrl;
+    });
+  }
+
+  async function uploadImage(file) {
+    const dataUrl = await compressImage(file);
+    const { url } = await api('/api/admin/upload', {
+      method: 'POST',
+      body: JSON.stringify({ dataUrl }),
+    });
+    return url;
+  }
+
+  function applyBrandTheme(r) {
+    const s = document.documentElement.style;
+    const primary = r.primary_color || '#3D1C12';
+    const accent = r.accent_color || '#E8833A';
+    s.setProperty('--bg-deep', `color-mix(in srgb, ${primary} 8%, #FDF9F4)`);
+    s.setProperty('--bg', `color-mix(in srgb, ${primary} 8%, #FDF9F4)`);
+    s.setProperty('--navy-900', primary);
+    s.setProperty('--urban-navy', '#FFFFFF');
+    s.setProperty('--navy-600', primary);
+    s.setProperty('--surface', '#FFFFFF');
+    s.setProperty('--surface-2', `color-mix(in srgb, ${accent} 7%, #FFFFFF)`);
+    s.setProperty('--primary', primary);
+    s.setProperty('--accent', accent);
+    s.setProperty('--signal-yellow', accent);
+    s.setProperty('--yellow-600', `color-mix(in srgb, ${accent} 84%, #000000)`);
+    s.setProperty('--asphalt', '#FFFFFF');
+    s.setProperty('--text', primary);
+    s.setProperty('--text-2', `color-mix(in srgb, ${primary} 80%, #ffffff)`);
+    s.setProperty('--muted', `color-mix(in srgb, ${primary} 54%, #ffffff)`);
+    s.setProperty('--concrete-500', `color-mix(in srgb, ${primary} 52%, #ffffff)`);
+    s.setProperty('--border', `color-mix(in srgb, ${primary} 16%, #ffffff)`);
+    s.setProperty('--input-bg', '#FFFFFF');
+    s.setProperty('--ghost-bg', `color-mix(in srgb, ${accent} 8%, #FFFFFF)`);
+    s.setProperty('--ghost-hover', `color-mix(in srgb, ${accent} 16%, #FFFFFF)`);
+    s.setProperty('--danger-bg', '#FBE5E3');
+    s.setProperty('--danger-fg', '#CF3F35');
+    s.setProperty('--stat-bg', '#FFFFFF');
+    s.setProperty('--stat-val', primary);
+    s.setProperty('--pill-bg', `color-mix(in srgb, ${accent} 18%, #FFFFFF)`);
+    s.setProperty('--pill-fg', `color-mix(in srgb, ${accent} 82%, #000000)`);
+    s.setProperty('--pill-border', `color-mix(in srgb, ${accent} 32%, #FFFFFF)`);
+    s.setProperty('--sw-on-bg', '#E0F4EA');
+    s.setProperty('--sw-on-fg', '#166534');
+    s.setProperty('--sw-off-bg', '#FBE5E3');
+    s.setProperty('--sw-off-fg', '#991B1B');
+    s.setProperty('--card-shadow', '0 4px 16px rgba(61, 28, 18, 0.06)');
+  }
+
+  function clearBrandTheme() {
+    const s = document.documentElement.style;
+    [
+      '--bg-deep', '--bg', '--navy-900', '--urban-navy', '--navy-600', '--surface', '--surface-2',
+      '--primary', '--accent', '--signal-yellow', '--yellow-600', '--asphalt',
+      '--text', '--text-2', '--muted', '--concrete-500', '--border', '--input-bg',
+      '--ghost-bg', '--ghost-hover', '--danger-bg', '--danger-fg', '--stat-bg', '--stat-val',
+      '--pill-bg', '--pill-fg', '--pill-border', '--sw-on-bg', '--sw-on-fg', '--sw-off-bg', '--sw-off-fg', '--card-shadow',
+    ].forEach(p => s.removeProperty(p));
+  }
+
+  async function init() {
+    applyDocLang();
+    try {
+      const { user } = await api('/api/auth/me');
+      state.user = user;
+      state.network = await api('/api/admin/network').catch(() => ({ ips: [], port: 3500 }));
+      if (user.role === 'superadmin') {
+        await loadSuperRestaurants();
+      } else {
+        await loadRestaurant(user.restaurant_id);
+      }
+    } catch {
+      renderLogin();
+    }
+  }
+
+  function renderLogin(errMsg = '') {
+    clearBrandTheme();
+    const showDemo = location.search.includes('demo=1');
+    app.innerHTML = `
+      <div class="login-wrap">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
+          <button type="button" class="btn btn-ghost btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
+        </div>
+        <div style="text-align:center;margin-bottom:20px">
+          <div style="width:54px;height:54px;border-radius:16px;background:var(--accent);color:var(--asphalt);display:inline-grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:10px">QR</div>
+          <h2 style="font-size:22px;font-weight:800">Scanly Admin</h2>
+          <p style="color:var(--muted);font-size:13.5px">${t('loginSub')}</p>
+        </div>
+        ${errMsg ? `<div style="background:rgba(248,113,113,0.16);color:#fca5a5;border:1px solid rgba(248,113,113,0.3);padding:10px;border-radius:10px;font-size:13px;margin-bottom:14px;text-align:center">${esc(errMsg)}</div>` : ''}
+        <form id="login-form" style="display:flex;flex-direction:column;gap:12px">
+          <label class="field">${t('username')}<input name="username" required placeholder="${t('username')}"></label>
+          <label class="field">${t('password')}<input name="password" type="password" required placeholder="••••••"></label>
+          <button class="btn btn-primary" type="submit" style="padding:11px">${t('loginBtn')}</button>
+        </form>
+        ${showDemo ? `<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)">
+          <div style="margin-bottom:8px;font-weight:700">${t('demoQuick')}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-super">Super Admin (admin)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-dopa">Dopa Beans (dopabeans)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-sham">Al-Sham (alsham)</button>
+          </div>
+        </div>` : ''}
+      </div>
+    `;
+
+    document.getElementById('lang-btn').onclick = () => toggleLang(() => renderLogin(errMsg));
+
+    const doLogin = async (username, password) => {
+      try {
+        await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password }),
+        });
+        await init();
+      } catch (err) {
+        renderLogin(err.message);
+      }
+    };
+
+    document.getElementById('login-form').onsubmit = e => {
+      e.preventDefault();
+      doLogin(e.target.username.value, e.target.password.value);
+    };
+    if (showDemo) {
+      document.getElementById('demo-super').onclick = () => doLogin('admin', 'admin123');
+      document.getElementById('demo-dopa').onclick = () => doLogin('dopabeans', '1234');
+      document.getElementById('demo-sham').onclick = () => doLogin('alsham', '1234');
+    }
+  }
+
+  async function loadSuperRestaurants() {
+    clearBrandTheme();
+    state.currentRestId = null;
+    state.restData = null;
+    const { restaurants } = await api('/api/super/restaurants');
+    state.restaurants = restaurants;
+    renderSuperDashboard();
+  }
+
+  async function loadRestaurant(id) {
+    state.currentRestId = id;
+    state.restData = await api(`/api/admin/restaurant/${id}`);
+    applyBrandTheme(state.restData.restaurant);
+    renderRestDashboard();
+  }
+
+  async function logout() {
+    await api('/api/auth/logout', { method: 'POST' });
+    state.user = null;
+    renderLogin();
+  }
+
+  function renderSuperDashboard() {
+    const totalProds = state.restaurants.reduce((s, r) => s + Number(r.products_count || 0), 0);
+    const totalScans = state.restaurants.reduce((s, r) => s + Number(r.scan_count || 0), 0);
+    app.innerHTML = `
+      <header class="topbar">
+        <div class="topbar-title">${t('superAdmin')}</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
+          <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('logout')}</button>
+        </div>
+      </header>
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">${t('restaurantsCount')}</span><span class="stat-val">${state.restaurants.length}</span></div>
+          <div class="stat-card"><span class="stat-label">${t('totalProds')}</span><span class="stat-val">${totalProds}</span></div>
+          <div class="stat-card"><span class="stat-label">${t('totalScans')}</span><span class="stat-val">${totalScans}</span></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>${t('restaurants')}</span>
+            <button class="btn btn-primary" id="new-rest-btn">${t('addRestBtn')}</button>
+          </div>
+          <div class="grid-3">
+            ${state.restaurants.map(r => `
+              <div class="card" style="margin:0;background:var(--navy-900);display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;align-items:center;gap:12px">
+                  ${r.logo_url
+                    ? `<div class="logo-box" style="background:${esc(r.primary_color || '#0f1a33')}"><img src="${esc(r.logo_url)}" alt=""></div>`
+                    : `<div class="logo-box" style="background:${esc(r.primary_color)};color:#fff;font-weight:800;font-size:20px">${esc(L(r, 'name').slice(0, 1))}</div>`}
+                  <div>
+                    <div style="font-weight:800;font-size:16px">${esc(L(r, 'name'))}</div>
+                    <div style="font-size:12px;color:var(--muted)" dir="ltr">/m/${esc(r.slug)}</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;font-size:12.5px;color:var(--muted)">
+                  <span>📂 ${r.categories_count} ${t('catsShort')}</span>
+                  <span>🍽️ ${r.products_count} ${t('prodsShort')}</span>
+                  <span>📱 ${r.scan_count} ${t('scansShort')}</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted)">${t('restAdmin')}: <b>${esc(r.owner_username || '-')}</b></div>
+                <div style="display:flex;gap:8px;margin-top:auto">
+                  <button class="btn btn-dark btn-sm" style="flex:1" data-manage="${r.id}">${t('manageMenu')}</button>
+                  <a class="btn btn-ghost btn-sm" href="/m/${esc(r.slug)}" target="_blank">${t('viewMenu')}</a>
+                  <button class="btn btn-danger btn-sm" data-del="${r.id}">🗑️</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('lang-btn').onclick = () => toggleLang(renderSuperDashboard);
+    document.getElementById('logout-btn').onclick = logout;
+    document.getElementById('new-rest-btn').onclick = openNewRestaurantModal;
+    document.querySelectorAll('[data-manage]').forEach(b => {
+      b.onclick = () => loadRestaurant(Number(b.dataset.manage));
+    });
+    document.querySelectorAll('[data-del]').forEach(b => {
+      b.onclick = async () => {
+        if (!confirm(t('confirmDelRest'))) return;
+        await api(`/api/super/restaurants/${b.dataset.del}`, { method: 'DELETE' });
+        toast(t('restDeleted'));
+        loadSuperRestaurants();
+      };
+    });
+  }
+
+  function openNewRestaurantModal() {
+    openModal(`
+      <h3 style="margin-bottom:14px;font-size:18px">${t('newRestTitle')}</h3>
+      <form id="new-rest-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="grid-2">
+          <label class="field">${t('restNameAr')}<input name="name_ar" required></label>
+          <label class="field">${t('restNameEn')}<input name="name_en"></label>
+        </div>
+        <label class="field">${t('slugLabel')}<input name="slug" required dir="ltr" pattern="[a-zA-Z0-9_-]+" placeholder="mycafe"></label>
+        <div class="grid-2">
+          <label class="field">${t('ownerUser')}<input name="owner_username" required dir="ltr"></label>
+          <label class="field">${t('ownerPass')}<input name="owner_password" required value="1234"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field">${t('primaryColor')}<input name="primary_color" type="color" value="#1e293b"></label>
+          <label class="field">${t('accentColor')}<input name="accent_color" type="color" value="#d97706"></label>
+        </div>
+        <label class="field">${t('waOptional')}<input name="whatsapp" dir="ltr" placeholder="2010xxxxxxxx"></label>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+          <button type="button" class="btn btn-ghost" id="cancel-modal">${t('cancel')}</button>
+          <button type="submit" class="btn btn-primary">${t('createRestBtn')}</button>
+        </div>
+      </form>
+    `);
+    document.getElementById('cancel-modal').onclick = closeModal;
+    document.getElementById('new-rest-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      try {
+        const res = await api('/api/super/restaurants', {
+          method: 'POST',
+          body: JSON.stringify({
+            name_ar: f.name_ar.value,
+            name_en: f.name_en.value,
+            slug: f.slug.value,
+            owner_username: f.owner_username.value,
+            owner_password: f.owner_password.value,
+            primary_color: f.primary_color.value,
+            accent_color: f.accent_color.value,
+            whatsapp: f.whatsapp.value,
+          }),
+        });
+        closeModal();
+        toast(t('restCreated'));
+        await loadRestaurant(res.restaurant.id);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+  }
+
+  function renderRestDashboard() {
+    const r = state.restData.restaurant;
+    const catsCount = state.restData.categories.length;
+    const prodsCount = state.restData.products.length;
+    const availCount = state.restData.products.filter(p => p.is_available).length;
+    app.innerHTML = `
+      <header class="topbar">
+        <div class="topbar-title">
+          ${state.user.role === 'superadmin' ? `<button class="btn btn-ghost-dark btn-sm" id="back-super">${t('backToRests')}</button>` : ''}
+          ${r.logo_url ? `<img src="${esc(r.logo_url)}" alt="" style="max-height:34px;max-width:120px;object-fit:contain">` : ''}
+          <span>${esc(L(r, 'name'))}</span>
+          <span style="font-size:12px;opacity:.75;font-weight:700" dir="ltr">/m/${esc(r.slug)}</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
+          <a class="btn btn-primary btn-sm" href="/m/${esc(r.slug)}" target="_blank">${t('previewMenu')}</a>
+          <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('exit')}</button>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">${t('statCats')}</span><span class="stat-val">${catsCount}</span></div>
+          <div class="stat-card"><span class="stat-label">${t('statProds')}</span><span class="stat-val">${prodsCount}</span></div>
+          <div class="stat-card"><span class="stat-label">${t('statAvail')}</span><span class="stat-val">${availCount}</span></div>
+          <div class="stat-card"><span class="stat-label">${t('statScans')}</span><span class="stat-val">${r.scan_count}</span></div>
+        </div>
+        <div class="tabs">
+          <button class="tab ${state.tab === 'menu' ? 'active' : ''}" data-tab="menu">${t('tabMenu')}</button>
+          <button class="tab ${state.tab === 'qr' ? 'active' : ''}" data-tab="qr">${t('tabQr')}</button>
+          <button class="tab ${state.tab === 'settings' ? 'active' : ''}" data-tab="settings">${t('tabSettings')}</button>
+        </div>
+        <div id="tab-body"></div>
+      </div>
+    `;
+
+    if (document.getElementById('back-super')) {
+      document.getElementById('back-super').onclick = loadSuperRestaurants;
+    }
+    document.getElementById('lang-btn').onclick = () => toggleLang(renderRestDashboard);
+    document.getElementById('logout-btn').onclick = logout;
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        state.tab = btn.dataset.tab;
+        renderRestDashboard();
+      };
+    });
+
+    const body = document.getElementById('tab-body');
+    if (state.tab === 'menu') renderMenuTab(body);
+    else if (state.tab === 'qr') renderQrTab(body);
+    else renderSettingsTab(body);
+  }
+
+  function renderMenuTab(root) {
+    const { categories, products, restaurant } = state.restData;
+    const cur = state.lang === 'en' ? restaurant.currency_en : restaurant.currency_ar;
+    const q = state.search.trim().toLowerCase();
+    const filtered = products.filter(p => {
+      if (state.catFilter !== 'all' && String(p.category_id) !== String(state.catFilter)) return false;
+      if (q && !`${p.name_ar} ${p.name_en}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>${t('categories')} (${categories.length})</span>
+          <button class="btn btn-dark btn-sm" id="add-cat-btn">${t('addCat')}</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${categories.map(c => `
+            <div class="cat-chip">
+              <span>${esc(c.icon)} ${esc(L(c, 'name'))}</span>
+              <button class="btn btn-ghost btn-sm" style="padding:2px 7px" data-edit-cat="${c.id}">✏️</button>
+              <button class="btn btn-danger btn-sm" style="padding:2px 7px" data-del-cat="${c.id}">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>${t('productsAndPrices')} (${products.length})</span>
+          <button class="btn btn-primary" id="add-prod-btn">${t('addProd')}</button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <input id="prod-search" style="flex:1;min-width:200px" placeholder="${t('searchProd')}" value="${esc(state.search)}">
+          <select id="cat-filter" style="width:200px">
+            <option value="all">${t('allCats')}</option>
+            ${categories.map(c => `<option value="${c.id}" ${String(state.catFilter) === String(c.id) ? 'selected' : ''}>${esc(c.icon)} ${esc(L(c, 'name'))}</option>`).join('')}
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${filtered.length ? filtered.map(p => {
+            const cat = categories.find(c => c.id === p.category_id);
+            const altName = state.lang === 'en' ? p.name_ar : p.name_en;
+            return `
+              <div class="prod-row">
+                <div class="prod-row-left">
+                  ${p.image_url
+                    ? `<img class="prod-thumb" src="${esc(p.image_url)}">`
+                    : `<div class="prod-thumb">${esc(cat ? cat.icon : '🍽️')}</div>`}
+                  <div>
+                    <div style="font-weight:800">${esc(L(p, 'name'))} <span style="font-weight:600;color:var(--muted);font-size:12px">(${esc(altName)})</span></div>
+                    <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(cat ? L(cat, 'name') : '')}</div>
+                    <div>
+                      ${p.variants.map(v => `<span class="pill-price">${esc(L(v, 'label'))}: ${v.price} ${esc(cur)}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <button class="switch ${p.is_available ? 'on' : 'off'}" data-toggle="${p.id}">
+                    ${p.is_available ? t('availOn') : t('availOff')}
+                  </button>
+                  <button class="btn btn-ghost btn-sm" data-edit-prod="${p.id}">${t('edit')}</button>
+                  <button class="btn btn-danger btn-sm" data-del-prod="${p.id}">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div style="text-align:center;color:var(--muted);padding:24px">${t('noProds')}</div>`}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('prod-search').oninput = e => {
+      state.search = e.target.value;
+      renderMenuTab(root);
+      const inp = document.getElementById('prod-search');
+      inp.focus();
+      inp.setSelectionRange(state.search.length, state.search.length);
+    };
+    document.getElementById('cat-filter').onchange = e => {
+      state.catFilter = e.target.value;
+      renderMenuTab(root);
+    };
+
+    document.getElementById('add-cat-btn').onclick = () => openCategoryModal();
+    root.querySelectorAll('[data-edit-cat]').forEach(b => {
+      b.onclick = () => openCategoryModal(categories.find(c => String(c.id) === b.dataset.editCat));
+    });
+    root.querySelectorAll('[data-del-cat]').forEach(b => {
+      b.onclick = async () => {
+        if (!confirm(t('confirmDelCat'))) return;
+        await api(`/api/admin/categories/${b.dataset.delCat}`, { method: 'DELETE' });
+        toast(t('catDeleted'));
+        await loadRestaurant(restaurant.id);
+      };
+    });
+
+    document.getElementById('add-prod-btn').onclick = () => openProductModal();
+    root.querySelectorAll('[data-edit-prod]').forEach(b => {
+      b.onclick = () => openProductModal(products.find(p => String(p.id) === b.dataset.editProd));
+    });
+    root.querySelectorAll('[data-toggle]').forEach(b => {
+      b.onclick = async () => {
+        await api(`/api/admin/products/${b.dataset.toggle}/toggle`, { method: 'PATCH' });
+        toast(t('statusUpdated'));
+        await loadRestaurant(restaurant.id);
+      };
+    });
+    root.querySelectorAll('[data-del-prod]').forEach(b => {
+      b.onclick = async () => {
+        if (!confirm(t('confirmDelProd'))) return;
+        await api(`/api/admin/products/${b.dataset.delProd}`, { method: 'DELETE' });
+        toast(t('prodDeleted'));
+        await loadRestaurant(restaurant.id);
+      };
+    });
+  }
+
+  function openCategoryModal(cat = null) {
+    openModal(`
+      <h3 style="margin-bottom:14px">${cat ? t('editCat') : t('newCat')}</h3>
+      <form id="cat-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="grid-2">
+          <label class="field">${t('nameAr')}<input name="name_ar" required value="${esc(cat ? cat.name_ar : '')}"></label>
+          <label class="field">${t('nameEn')}<input name="name_en" value="${esc(cat ? cat.name_en : '')}"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field">${t('iconLabel')}<input name="icon" value="${esc(cat ? cat.icon : '🍽️')}"></label>
+          <label class="field">${t('sortLabel')}<input name="sort_order" type="number" value="${cat ? cat.sort_order : 1}"></label>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="btn btn-ghost" id="cancel-modal">${t('cancel')}</button>
+          <button type="submit" class="btn btn-primary">${t('save')}</button>
+        </div>
+      </form>
+    `);
+    document.getElementById('cancel-modal').onclick = closeModal;
+    document.getElementById('cat-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      const payload = {
+        restaurant_id: state.currentRestId,
+        name_ar: f.name_ar.value,
+        name_en: f.name_en.value,
+        icon: f.icon.value,
+        sort_order: Number(f.sort_order.value),
+      };
+      if (cat) await api(`/api/admin/categories/${cat.id}`, { method: 'PUT', body: JSON.stringify(payload) });
+      else await api('/api/admin/categories', { method: 'POST', body: JSON.stringify(payload) });
+      closeModal();
+      toast(t('catSaved'));
+      await loadRestaurant(state.currentRestId);
+    };
+  }
+
+  function openProductModal(prod = null) {
+    const { categories } = state.restData;
+    if (!categories.length) return alert(t('addCatFirst'));
+    let variants = prod && prod.variants.length
+      ? prod.variants.map(v => ({ ...v }))
+      : [{ label_ar: 'عادي', label_en: 'Standard', price: 0 }];
+    let imageUrl = prod ? prod.image_url : '';
+
+    openModal(`
+      <h3 style="margin-bottom:14px">${prod ? t('editProd') : t('newProd')}</h3>
+      <form id="prod-form" style="display:flex;flex-direction:column;gap:12px">
+        <div class="grid-2">
+          <label class="field">${t('catLabel')}
+            <select name="category_id">
+              ${categories.map(c => `<option value="${c.id}" ${prod && prod.category_id === c.id ? 'selected' : ''}>${esc(c.icon)} ${esc(L(c, 'name'))}</option>`).join('')}
+            </select>
+          </label>
+          <label class="field">${t('badgeLabel')}
+            <select name="badge">
+              <option value="" ${!prod || !prod.badge ? 'selected' : ''}>${t('badgeNone')}</option>
+              <option value="popular" ${prod && prod.badge === 'popular' ? 'selected' : ''}>${t('badgePop')}</option>
+              <option value="new" ${prod && prod.badge === 'new' ? 'selected' : ''}>${t('badgeNew')}</option>
+              <option value="spicy" ${prod && prod.badge === 'spicy' ? 'selected' : ''}>${t('badgeSpicy')}</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">${t('prodNameAr')}<input name="name_ar" required value="${esc(prod ? prod.name_ar : '')}"></label>
+          <label class="field">${t('nameEn')}<input name="name_en" value="${esc(prod ? prod.name_en : '')}"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field">${t('descAr')}<textarea name="desc_ar" rows="2">${esc(prod ? prod.desc_ar : '')}</textarea></label>
+          <label class="field">${t('descEn')}<textarea name="desc_en" rows="2">${esc(prod ? prod.desc_en : '')}</textarea></label>
+        </div>
+        <div style="background:var(--surface-2, var(--navy-900));border:1px solid var(--border);border-radius:14px;padding:12px">
+          <label class="field" style="margin-bottom:8px">${t('prodImgLabel')}</label>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <img id="prod-img-prev" src="${esc(imageUrl)}" style="${imageUrl ? '' : 'display:none;'}width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--border)">
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px">
+              <input type="file" id="prod-img-file" accept="image/*">
+              <input type="url" id="prod-img-url" dir="ltr" placeholder="${t('imgUrlPh')}" value="${esc(imageUrl)}">
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="prod-img-clear" style="${imageUrl ? '' : 'display:none'}">${t('delImg')}</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:13.5px">${t('variantsTitle')}</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-var-btn">${t('addVariant')}</button>
+          </div>
+          <div id="vars-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="btn btn-ghost" id="cancel-modal">${t('cancel')}</button>
+          <button type="submit" class="btn btn-primary">${t('saveProd')}</button>
+        </div>
+      </form>
+    `);
+
+    const renderVars = () => {
+      const box = document.getElementById('vars-list');
+      box.innerHTML = variants.map((v, i) => `
+        <div style="display:grid;grid-template-columns:1fr 1fr 100px auto;gap:6px;align-items:center">
+          <input placeholder="${t('sizeArPh')}" value="${esc(v.label_ar)}" data-vi="${i}" data-vf="label_ar">
+          <input placeholder="${t('sizeEnPh')}" value="${esc(v.label_en)}" data-vi="${i}" data-vf="label_en">
+          <input type="number" step="0.5" placeholder="${t('pricePh')}" value="${v.price}" data-vi="${i}" data-vf="price">
+          ${variants.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-vdel="${i}">✕</button>` : '<span></span>'}
+        </div>
+      `).join('');
+      box.querySelectorAll('input').forEach(inp => {
+        inp.oninput = () => {
+          const i = Number(inp.dataset.vi);
+          const f = inp.dataset.vf;
+          variants[i][f] = f === 'price' ? Number(inp.value) : inp.value;
+        };
+      });
+      box.querySelectorAll('[data-vdel]').forEach(b => {
+        b.onclick = () => { variants.splice(Number(b.dataset.vdel), 1); renderVars(); };
+      });
+    };
+    renderVars();
+
+    document.getElementById('add-var-btn').onclick = () => {
+      variants.push({ label_ar: 'كبير', label_en: 'Large', price: 0 });
+      renderVars();
+    };
+
+    const syncImgPreview = url => {
+      imageUrl = url;
+      const prev = document.getElementById('prod-img-prev');
+      const urlInp = document.getElementById('prod-img-url');
+      const clrBtn = document.getElementById('prod-img-clear');
+      urlInp.value = url;
+      if (url) {
+        prev.src = url;
+        prev.style.display = 'block';
+        clrBtn.style.display = 'inline-flex';
+      } else {
+        prev.style.display = 'none';
+        clrBtn.style.display = 'none';
+      }
+    };
+
+    document.getElementById('prod-img-file').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const uploaded = await uploadImage(file);
+        syncImgPreview(uploaded);
+        toast(t('imgUploaded'));
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+    document.getElementById('prod-img-url').oninput = e => syncImgPreview(e.target.value.trim());
+    document.getElementById('prod-img-clear').onclick = () => {
+      syncImgPreview('');
+      document.getElementById('prod-img-file').value = '';
+    };
+    document.getElementById('cancel-modal').onclick = closeModal;
+    document.getElementById('prod-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      const payload = {
+        restaurant_id: state.currentRestId,
+        category_id: Number(f.category_id.value),
+        badge: f.badge.value,
+        name_ar: f.name_ar.value,
+        name_en: f.name_en.value,
+        desc_ar: f.desc_ar.value,
+        desc_en: f.desc_en.value,
+        image_url: imageUrl,
+        variants,
+      };
+      if (prod) await api(`/api/admin/products/${prod.id}`, { method: 'PUT', body: JSON.stringify(payload) });
+      else await api('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) });
+      closeModal();
+      toast(t('prodSaved'));
+      await loadRestaurant(state.currentRestId);
+    };
+  }
+
+  function renderQrTab(root) {
+    const r = state.restData.restaurant;
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const wifiOrigin = state.network.ips.length ? `http://${state.network.ips[0]}:${state.network.port}` : location.origin;
+    let qrUrl = `${isLocal ? wifiOrigin : location.origin}/m/${r.slug}`;
+
+    const drawQr = () => {
+      const svgSrc = `/qr.svg?text=${encodeURIComponent(qrUrl)}&dark=${encodeURIComponent(r.primary_color || '#0f172a')}`;
+      root.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <div class="qr-poster-preview" id="poster-el" style="border-color:${esc(r.primary_color)}">
+              ${r.logo_url ? `<div style="background:${esc(r.primary_color)};padding:8px 16px;border-radius:12px"><img src="${esc(r.logo_url)}" style="max-height:46px;max-width:140px;object-fit:contain"></div>` : ''}
+              <div style="font-size:22px;font-weight:800;color:${esc(r.primary_color)}">${esc(L(r, 'name'))}</div>
+              <div style="font-size:14px;font-weight:700;color:${esc(r.accent_color)}">${t('scanPrompt')}</div>
+              <img class="qr-img" src="${svgSrc}" alt="QR Code">
+              <div style="font-size:12px;color:#64748b;direction:ltr">${esc(qrUrl)}</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:14px">
+            <h3 style="font-size:18px;font-weight:800">${t('qrTitle')}</h3>
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.7">${t('qrDesc')}</p>
+            <label class="field">${t('qrUrlLabel')}
+              <input id="qr-url-input" dir="ltr" value="${esc(qrUrl)}">
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" id="print-poster">${t('printPoster')}</button>
+              <a class="btn btn-dark" href="${svgSrc}" download="qr-${esc(r.slug)}.svg">${t('downloadSvg')}</a>
+              <button class="btn btn-ghost" id="copy-link">${t('copyLink')}</button>
+            </div>
+            ${isLocal && state.network.ips.length ? `<div style="background:var(--pill-bg, rgba(249,195,1,0.12));color:var(--pill-fg, #fde047);border:1px solid var(--pill-border, rgba(249,195,1,0.25));padding:10px 12px;border-radius:10px;font-size:12.5px">${t('wifiTip')} (<b>${esc(wifiOrigin)}</b>) ${t('wifiTipEnd')}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('qr-url-input').onchange = e => {
+        qrUrl = e.target.value.trim() || qrUrl;
+        drawQr();
+      };
+      document.getElementById('copy-link').onclick = () => {
+        navigator.clipboard?.writeText(qrUrl);
+        toast(t('linkCopied'));
+      };
+      document.getElementById('print-poster').onclick = () => {
+        const w = window.open('', '_blank', 'width=600,height=800');
+        w.document.write(`<!doctype html><html dir="${state.lang === 'ar' ? 'rtl' : 'ltr'}" lang="${state.lang}"><head><meta charset="utf-8"><title>QR - ${esc(L(r, 'name'))}</title>
+          <style>@page{size:A5 portrait;margin:0}body{margin:0;font-family:Cairo,Tahoma,sans-serif;display:grid;place-items:center;height:100vh}
+          .box{width:115mm;border:4px solid ${esc(r.primary_color)};border-radius:10mm;padding:10mm;text-align:center}
+          img.qr{width:78mm;height:78mm;margin:4mm 0}</style></head>
+          <body><div class="box">
+            ${r.logo_url ? `<div style="display:inline-block;background:${esc(r.primary_color)};padding:8px 18px;border-radius:12px;margin-bottom:6px"><img src="${esc(r.logo_url)}" style="max-height:18mm;max-width:50mm;object-fit:contain"></div><br>` : ''}
+            <div style="font-size:26px;font-weight:800;color:${esc(r.primary_color)}">${esc(L(r, 'name'))}</div>
+            <div style="font-size:16px;font-weight:700;color:${esc(r.accent_color)};margin-top:4px">${t('scanPrompt')}</div>
+            <img class="qr" src="${svgSrc}">
+            <div style="font-size:11px;color:#64748b;direction:ltr">${esc(qrUrl)}</div>
+          </div><script>setTimeout(()=>window.print(),400)<\/script></body></html>`);
+        w.document.close();
+      };
+    };
+    drawQr();
+  }
+
+  function renderSettingsTab(root) {
+    const r = state.restData.restaurant;
+    let logoUrl = r.logo_url || '';
+
+    root.innerHTML = `
+      <form class="card" id="settings-form" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card-title">${t('settingsTitle')}</div>
+        <div class="grid-2">
+          <label class="field">${t('restNameAr')}<input name="name_ar" required value="${esc(r.name_ar)}"></label>
+          <label class="field">${t('restNameEn')}<input name="name_en" required value="${esc(r.name_en)}"></label>
+          <label class="field">${t('tagAr')}<input name="tagline_ar" value="${esc(r.tagline_ar)}"></label>
+          <label class="field">${t('tagEn')}<input name="tagline_en" value="${esc(r.tagline_en)}"></label>
+          <label class="field">${t('primaryColor')}<input name="primary_color" type="color" value="${esc(r.primary_color)}"></label>
+          <label class="field">${t('accentColor')}<input name="accent_color" type="color" value="${esc(r.accent_color)}"></label>
+          <label class="field">${t('curAr')}<input name="currency_ar" value="${esc(r.currency_ar)}"></label>
+          <label class="field">${t('curEn')}<input name="currency_en" value="${esc(r.currency_en)}"></label>
+          <label class="field">${t('waLabel')}<input name="whatsapp" dir="ltr" value="${esc(r.whatsapp)}"></label>
+          <label class="field">${t('waEnableLabel')}
+            <select name="whatsapp_enabled">
+              <option value="1" ${r.whatsapp_enabled ? 'selected' : ''}>${t('waOn')}</option>
+              <option value="0" ${!r.whatsapp_enabled ? 'selected' : ''}>${t('waOff')}</option>
+            </select>
+          </label>
+          <label class="field">${t('wifiName')}<input name="wifi_name" value="${esc(r.wifi_name)}"></label>
+          <label class="field">${t('wifiPass')}<input name="wifi_pass" value="${esc(r.wifi_pass)}"></label>
+          <label class="field">${t('addrAr')}<input name="address_ar" value="${esc(r.address_ar)}"></label>
+          <label class="field">${t('addrEn')}<input name="address_en" value="${esc(r.address_en)}"></label>
+        </div>
+        <div>
+          <label class="field">${t('logoLabel')}</label>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:6px">
+            <input type="file" id="logo-file" accept="image/*" style="max-width:300px">
+            ${logoUrl ? `<div class="logo-box" style="background:${esc(r.primary_color)}"><img id="logo-prev" src="${esc(logoUrl)}"></div>` : `<div class="logo-box" id="logo-box" style="display:none"><img id="logo-prev"></div>`}
+          </div>
+        </div>
+        <div><button class="btn btn-primary" type="submit">${t('saveChanges')}</button></div>
+      </form>
+    `;
+
+    document.getElementById('logo-file').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        logoUrl = await uploadImage(file);
+        const prev = document.getElementById('logo-prev');
+        const box = document.getElementById('logo-box');
+        prev.src = logoUrl;
+        if (box) box.style.display = 'grid';
+        toast(t('logoUploaded'));
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    document.getElementById('settings-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      await api(`/api/admin/restaurant/${r.id}`, {
+        method: 'PUT',
+        body: JSON.stringify({
+          name_ar: f.name_ar.value,
+          name_en: f.name_en.value,
+          tagline_ar: f.tagline_ar.value,
+          tagline_en: f.tagline_en.value,
+          primary_color: f.primary_color.value,
+          accent_color: f.accent_color.value,
+          currency_ar: f.currency_ar.value,
+          currency_en: f.currency_en.value,
+          whatsapp: f.whatsapp.value,
+          whatsapp_enabled: f.whatsapp_enabled.value === '1',
+          wifi_name: f.wifi_name.value,
+          wifi_pass: f.wifi_pass.value,
+          address_ar: f.address_ar.value,
+          address_en: f.address_en.value,
+          logo_url: logoUrl,
+        }),
+      });
+      toast(t('settingsSaved'));
+      await loadRestaurant(r.id);
+    };
+  }
+
+  init();
+})();

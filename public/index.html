@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanly — منصة المنيو الرقمي بالـ QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111a2d;
+      --card: rgba(25, 40, 71, 0.85);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #8a93a6;
+      --accent: #f9c301;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(249, 195, 1, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(51, 70, 110, 0.25), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 70px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 44px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: var(--accent);
+      display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #1b2130;
+      box-shadow: 0 12px 30px rgba(249, 195, 1, 0.28);
+    }
+    .brand h1 { font-size: 24px; font-weight: 800; }
+    .brand span { display: block; font-size: 13px; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 13px; font-weight: 700; font-size: 14px;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: transform .15s, opacity .15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #1b2130; box-shadow: 0 8px 22px rgba(249,195,1,0.24); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 30px;
+      margin-bottom: 34px;
+      backdrop-filter: blur(16px);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245,158,11,0.14); color: #fbbf24;
+      border: 1px solid rgba(245,158,11,0.28);
+      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 720px; }
+
+    .steps-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-top: 24px;
+    }
+    .step-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .step-box b { display: block; font-size: 14.5px; margin-bottom: 4px; color: #f8fafc; }
+    .step-box span { font-size: 12.5px; color: var(--muted); }
+
+    .sec-title { font-size: 19px; font-weight: 800; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .rest-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column;
+      backdrop-filter: blur(12px);
+      transition: transform .2s, border-color .2s;
+    }
+    .rest-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,0.5); }
+    .rest-banner { height: 74px; position: relative; }
+    .rest-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .rest-top { display: flex; align-items: flex-end; gap: 13px; margin-top: -28px; position: relative; z-index: 2; }
+    .rest-logo {
+      width: 58px; height: 58px; border-radius: 16px; object-fit: cover;
+      display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff;
+      border: 3px solid #131b2b; flex-shrink: 0;
+    }
+    .rest-name { font-size: 18px; font-weight: 800; }
+    .rest-tag { font-size: 13px; color: var(--muted); }
+    .rest-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .rest-actions .btn { flex: 1; padding: 9px 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">QR</div>
+        <div>
+          <h1>Scanly — اسكانلي</h1>
+          <span>منصة المنيو الرقمي بالـ QR الثابت</span>
+        </div>
+      </div>
+      <a href="/admin" class="btn btn-primary">⚙️ لوحة التحكم والأدمن</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-badge">✨ نظام منيو رقمي متكامل</div>
+      <h2>منيو مطعمك أو كافيهك بـ QR ثابت مدى الحياة</h2>
+      <p>
+        أنشئ منيو رقمي احترافي بالصور والأسعار والأحجام، واطبع كود الـ QR مرة واحدة بس.
+        عدّل الأسعار أو أضف منتجات جديدة أو غيّر الصور في أي وقت من لوحة الأدمن — والـ QR واللينك يفضلوا زي ما هما.
+      </p>
+      <div class="steps-row">
+        <div class="step-box"><b>1️⃣ أنشئ المنيو</b><span>أضف التصنيفات والمنتجات والصور والأسعار في دقايق.</span></div>
+        <div class="step-box"><b>2️⃣ اطبع الـ QR</b><span>حمّل أو اطبع بوستر الـ QR الخاص بمطعمك مرة واحدة.</span></div>
+        <div class="step-box"><b>3️⃣ حدّث في أي وقت</b><span>كل تعديل في الأسعار بيظهر فوراً للعملاء على نفس الـ QR.</span></div>
+      </div>
+    </section>
+
+    <div class="sec-title">🍽️ المنيوهات المتاحة</div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script>
+    fetch('/api/public/restaurants')
+      .then(r => r.json())
+      .then(({ restaurants }) => {
+        const grid = document.getElementById('grid');
+        if (!restaurants || !restaurants.length) {
+          grid.innerHTML = '<div style="color:#94a3b8">لا توجد مطاعم مفعّلة بعد.</div>';
+          return;
+        }
+        grid.innerHTML = restaurants.map(r => {
+          const logo = r.logo_url
+            ? `<img class="rest-logo" src="${r.logo_url}" alt="">`
+            : `<div class="rest-logo" style="background:${r.primary_color || '#334155'}">${(r.name_ar || 'M').slice(0, 1)}</div>`;
+          return `
+            <div class="rest-card">
+              <div class="rest-banner" style="background:linear-gradient(135deg, ${r.primary_color || '#1e293b'}, ${r.accent_color || '#d97706'})"></div>
+              <div class="rest-body">
+                <div class="rest-top">
+                  ${logo}
+                  <div>
+                    <div class="rest-name">${r.name_ar}</div>
+                    <div class="rest-tag">${r.tagline_ar || r.name_en}</div>
+                  </div>
+                </div>
+                <div class="rest-actions">
+                  <a class="btn btn-primary" href="/m/${r.slug}">📱 فتح المنيو</a>
+                  <a class="btn btn-ghost" href="/qr.svg?text=${encodeURIComponent(location.origin + '/m/' + r.slug)}" target="_blank">QR</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      });
+  </script>
+</body>
+</html>

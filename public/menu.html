@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Scanly Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/menu.css">
+</head>
+<body class="order-page">
+  <div id="splash">
+    <div id="splash-logo"></div>
+    <div class="spl-load">
+      <div class="spl-line"></div>
+      <span class="spl-text" id="splash-text">جاري تحميل المنيو...</span>
+    </div>
+  </div>
+
+  <div id="app"></div>
+
+  <!-- Product Modal -->
+  <div class="backdrop" id="prod-modal">
+    <div class="sheet" id="prod-sheet"></div>
+  </div>
+
+  <!-- Cart / WhatsApp Order Modal -->
+  <div class="backdrop" id="cart-modal">
+    <div class="sheet" id="cart-sheet"></div>
+  </div>
+
+  <div class="o-bar hidden" id="cart-bar">
+    <button type="button" id="cart-bar-btn">
+      <span class="o-count" id="cart-count">0</span>
+      <span id="cart-label">عرض الطلب</span>
+      <span id="cart-total">0</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>
