@@ -1,0 +1,182 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanly — الدليل المصوّر للمشروع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: #f4f6fa; color: #111a2d;
+      margin: 0 auto; max-width: 980px; padding: 24px 18px 60px; line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #111a2d 0%, #192847 100%);
+      color: #ffffff; border-radius: 20px; padding: 28px 30px; margin-bottom: 22px;
+      border-bottom: 4px solid #f9c301;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 28px; font-weight: 800; color: #f9c301; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+
+    .creds-card {
+      background: #ffffff; border: 2px solid #192847; border-radius: 18px;
+      padding: 20px 22px; margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(17, 26, 45, 0.07);
+      break-inside: avoid;
+    }
+    .creds-card h2 { margin: 0 0 12px; font-size: 18px; color: #192847; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #192847; color: #f9c301; padding: 10px 12px; text-align: start; font-size: 13px; }
+    th:first-child { border-radius: 0 10px 0 0; }
+    th:last-child { border-radius: 10px 0 0 0; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; }
+    code {
+      direction: ltr; unicode-bidi: isolate; display: inline-block;
+      background: #fff3c4; color: #1b2130; font-weight: 800;
+      padding: 2px 9px; border-radius: 7px; font-family: Consolas, monospace; font-size: 13px;
+    }
+
+    .flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 26px;
+    }
+    .flow-box {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px 16px;
+    }
+    .flow-box b { display: block; font-size: 14.5px; color: #192847; margin-bottom: 4px; }
+    .flow-box span { font-size: 12.5px; color: #475569; }
+
+    .shot-card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px;
+      overflow: hidden; margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(17, 26, 45, 0.08);
+      break-inside: avoid;
+    }
+    .shot-head {
+      background: #192847; color: #ffffff; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .shot-head b { font-size: 16px; color: #f9c301; }
+    .shot-head span { font-size: 12.5px; color: #cbd5e1; direction: ltr; font-family: Consolas, monospace; }
+    .shot-img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+    .shot-desc { padding: 14px 18px; font-size: 13.5px; color: #334155; }
+
+    .print-bar { text-align: end; margin-bottom: 12px; }
+    .print-btn {
+      background: #f9c301; color: #1b2130; border: 0; border-radius: 10px;
+      padding: 9px 18px; font-family: inherit; font-weight: 800; cursor: pointer; font-size: 13.5px;
+    }
+    @media print { .print-bar { display: none; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">طباعة / حفظ PDF</button>
+  </div>
+
+  <header class="hero">
+    <h1>Scanly — الدليل المصوّر للمشروع</h1>
+    <p>منصة المنيو الرقمي بالـ QR الثابت (متعددة المطاعم + عربي/إنجليزي + طلب عبر واتساب + استوديو QR)</p>
+  </header>
+
+  <section class="creds-card">
+    <h2>بيانات الدخول (Usernames &amp; Passwords)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>الدور / المطعم</th>
+          <th>اسم المستخدم</th>
+          <th>كلمة المرور</th>
+          <th>الصلاحية والرابط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>مدير المنصة (Super Admin)</b></td>
+          <td><code>admin</code></td>
+          <td><code>admin123</code></td>
+          <td>إدارة كل المطاعم وإنشاء مطاعم جديدة — <code>/admin</code></td>
+        </tr>
+        <tr>
+          <td><b>أدمن Dopa Beans فقط</b></td>
+          <td><code>dopabeans</code></td>
+          <td><code>1234</code></td>
+          <td>تعديل منيو وأسعار Dopa Beans فقط — <code>/m/dopabeans</code></td>
+        </tr>
+        <tr>
+          <td><b>أدمن مشويات الشام فقط</b></td>
+          <td><code>alsham</code></td>
+          <td><code>1234</code></td>
+          <td>تعديل منيو وأسعار مشويات الشام فقط — <code>/m/alsham</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="flow">
+    <div class="flow-box"><b>1. QR ولينك ثابت</b><span>كل مطعم ليه رابط ثابت <code>/m/slug</code> وQR مبيتغيرش حتى لو عدلت الأسعار 100 مرة.</span></div>
+    <div class="flow-box"><b>2. عزل كامل للحسابات</b><span>أدمن كل مطعم بيشوف مطعمه بس وميقدرش يفتح أو يعدل مطعم تاني.</span></div>
+    <div class="flow-box"><b>3. هوية مخصصة لكل براند</b><span>ألوان ولوجو كل مطعم بتتطبق أوتوماتيك على المنيو والأدمن وبوستر الـ QR.</span></div>
+    <div class="flow-box"><b>4. صور + عربي/إنجليزي</b><span>رفع وضغط صور المنتجات + تبديل كامل عربي/إنجليزي + طلب عبر واتساب.</span></div>
+  </section>
+
+  <article class="shot-card">
+    <div class="shot-head">
+      <b>1. شاشة تسجيل الدخول (Scanly Admin)</b>
+      <span>http://localhost:3500/admin</span>
+    </div>
+    <img class="shot-img" src="screenshots/login.png" alt="Login Screen">
+    <div class="shot-desc">
+      الرابط الرئيسي <code>/</code> بيفتح شاشة الدخول مباشرةً بألوان Solutions Scouts (الكحلي والأصفر) مع زرار تبديل اللغة (عربي / English).
+    </div>
+  </article>
+
+  <article class="shot-card">
+    <div class="shot-head">
+      <b>2. لوحة السوبر أدمن (إدارة كل المطاعم)</b>
+      <span>admin / admin123</span>
+    </div>
+    <img class="shot-img" src="screenshots/super-admin.png" alt="Super Admin Dashboard">
+    <div class="shot-desc">
+      إحصائيات شاملة للمنصة، وإضافة مطعم جديد بحساب أدمن مستقل في خطوة واحدة، مع الدخول لإدارة منيو أي مطعم.
+    </div>
+  </article>
+
+  <article class="shot-card">
+    <div class="shot-head">
+      <b>3. أدمن البراند (Dopa Beans بهويته الخاصة)</b>
+      <span>dopabeans / 1234</span>
+    </div>
+    <img class="shot-img" src="screenshots/admin-dopa.png" alt="Dopa Beans Admin">
+    <div class="shot-desc">
+      أول ما صاحب المطعم يدخل بحسابه، اللوحة بتتحول لهوية مطعمه (الإسبريسو والكريمي والبرتقالي)، ويقدر يعدل التصنيفات والمنتجات والأسعار والأحجام والصور، أو يعلّم الصنف (متاح / مخلص) بضغطة واحدة.
+    </div>
+  </article>
+
+  <article class="shot-card">
+    <div class="shot-head">
+      <b>4. استوديو الـ QR وبوستر الطباعة</b>
+      <span>Tab: QR Code &amp; Print</span>
+    </div>
+    <img class="shot-img" src="screenshots/admin-qr.png" alt="QR Studio">
+    <div class="shot-desc">
+      توليد QR ثابت للمنيو (بياخد IP الواي فاي تلقائياً محلياً عشان الموبايل يفتحه) مع بوستر جاهز للطباعة A5 وتحميل بصيغة SVG.
+    </div>
+  </article>
+
+  <article class="shot-card">
+    <div class="shot-head">
+      <b>5. المنيو الرقمي للعملاء (نسخة Dopa Beans)</b>
+      <span>http://localhost:3500/m/dopabeans</span>
+    </div>
+    <img class="shot-img" src="screenshots/menu-dopa.png" alt="Dopa Beans Digital Menu">
+    <div class="shot-desc">
+      شاشة البداية باللوجو، شبكة صور 4:3، بحث وتصنيفات، دعم عربي/إنجليزي، وسلة طلبات بترسل الطلب مباشرة على واتساب المطعم.
+    </div>
+  </article>
+</body>
+</html>
