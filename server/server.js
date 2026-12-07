@@ -5,6 +5,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { db, UPLOADS_DIR, hashPassword, verifyPassword } = require('./db');
 const { qrSvg } = require('./qr');
+const { isRestaurantOpen, isValidTime, handlePublicOrderRoutes, handleAdminOrderRoutes } = require('./orders');
 
 const PORT = Number(process.env.PORT || 3500);
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -180,7 +181,7 @@ function getFullMenuBySlug(slug, incrementScan = false) {
     addons: addonByProd.get(p.id) || [],
   }));
 
-  return { restaurant: rest, categories, products: prodsWithVars };
+  return { restaurant: { ...rest, is_open: isRestaurantOpen(rest) }, categories, products: prodsWithVars };
 }
 
 async function handleApi(req, res, url) {
@@ -224,6 +225,10 @@ async function handleApi(req, res, url) {
     if (!data) return sendError(res, 404, 'Menu not found');
     return sendJson(res, 200, data);
   }
+
+  // Public orders: place + track
+  const routeHelpers = { readBody, sendJson, sendError, assertRestaurantAccess };
+  if (await handlePublicOrderRoutes(req, res, url, routeHelpers)) return;
 
   // Auth: Login
   if (pathname === '/api/auth/login' && method === 'POST') {
@@ -277,6 +282,8 @@ async function handleApi(req, res, url) {
   // --- Protected Admin Routes ---
   const user = getAuthUser(req);
   if (!user) return sendError(res, 401, 'Unauthorized');
+
+  if (await handleAdminOrderRoutes(req, res, url, user, routeHelpers)) return;
 
   // Network info for QR links
   if (pathname === '/api/admin/network' && method === 'GET') {
@@ -419,6 +426,9 @@ async function handleApi(req, res, url) {
       if (instapayLink && !/^https:\/\/[^\s"'<>]+$/i.test(instapayLink)) {
         return sendError(res, 400, 'InstaPay link must start with https://');
       }
+      const openTime = body.open_time !== undefined ? String(body.open_time || '').trim() : (cur.open_time || '');
+      const closeTime = body.close_time !== undefined ? String(body.close_time || '').trim() : (cur.close_time || '');
+      if (!isValidTime(openTime) || !isValidTime(closeTime)) return sendError(res, 400, 'Invalid opening hours (HH:MM)');
       const flag = (key) => (body[key] !== undefined ? (body[key] ? 1 : 0) : cur[key]);
       const vodafoneCash = body.vodafone_cash !== undefined
         ? String(body.vodafone_cash || '').replace(/[^0-9+]/g, '').slice(0, 20)
@@ -426,7 +436,8 @@ async function handleApi(req, res, url) {
       db.prepare(`
         UPDATE restaurants SET
           instapay_link = ?, vodafone_cash = ?, accept_vodafone = ?,
-          accept_pickup = ?, accept_takeaway = ?, accept_dine_in = ?
+          accept_pickup = ?, accept_takeaway = ?, accept_dine_in = ?,
+          open_time = ?, close_time = ?
         WHERE id = ?
       `).run(
         instapayLink,
@@ -435,6 +446,8 @@ async function handleApi(req, res, url) {
         flag('accept_pickup'),
         flag('accept_takeaway'),
         flag('accept_dine_in'),
+        openTime,
+        closeTime,
         restId
       );
 

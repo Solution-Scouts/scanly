@@ -22,6 +22,34 @@
       username: 'اسم المستخدم',
       password: 'كلمة المرور',
       loginBtn: 'دخول',
+      welcomeBack: 'أهلاً بيك تاني',
+      loginLead: 'ادخل على لوحة التحكم عشان تدير المنيو والطلبات والـ QR.',
+      showPw: 'إظهار',
+      hidePw: 'إخفاء',
+      signingIn: 'جاري الدخول...',
+      artLine: 'غيّر السعر من هنا، يظهر في المنيو فوراً.',
+      artSub: 'الـ QR اللي على الترابيزة ثابت. المنيو والطلبات بتتحدّث لحظياً من غير ما تطبع حاجة تاني.',
+      platform: 'المنصة',
+      overviewTitle: 'نظرة على المنصة',
+      overviewSub: 'كل المنيوهات اللي شغالة على Scanly.',
+      kpiRests: 'مطاعم وكافيهات',
+      kpiProds: 'منتجات في المنيوهات',
+      kpiScans: 'مسحات QR',
+      colName: 'المطعم',
+      colCats: 'تصنيفات',
+      colProds: 'منتجات',
+      colScans: 'مسحات',
+      colOwner: 'حساب الأدمن',
+      searchRests: 'ابحث باسم المطعم أو الرابط',
+      noMatch: 'مفيش نتايج',
+      noMatchSub: 'جرّب اسم تاني أو امسح البحث.',
+      noRests: 'لسه مفيش مطاعم',
+      noRestsSub: 'أضف أول مطعم وهيتعمله منيو وQR جاهزين.',
+      addRestShort: 'إضافة مطعم',
+      manageShort: 'إدارة',
+      openMenuTitle: 'فتح المنيو',
+      deleteTitle: 'حذف المطعم',
+      perRest: 'في المتوسط لكل مطعم',
       demoQuick: 'دخول سريع للتجربة:',
       superAdmin: '⚡ Scanly Super Admin',
       logout: 'تسجيل خروج',
@@ -51,15 +79,18 @@
       cancel: 'إلغاء',
       createRestBtn: 'إنشاء المطعم والمنيو',
       restCreated: 'تم إنشاء المطعم بنجاح',
-      backToRests: '← المطاعم',
-      previewMenu: '📱 معاينة المنيو',
-      statCats: '📂 التصنيفات',
-      statProds: '🍽️ المنتجات',
-      statAvail: '✅ متاح حالياً',
-      statScans: '📱 مسحات الـ QR',
-      tabMenu: '🍽️ المنيو والأسعار',
-      tabQr: '📱 كود الـ QR والطباعة',
-      tabSettings: '🎨 الهوية والإعدادات',
+      backToRests: 'المطاعم',
+      previewMenu: 'معاينة المنيو',
+      statCats: 'التصنيفات',
+      statProds: 'المنتجات',
+      statAvail: 'متاح حالياً',
+      statScans: 'مسحات الـ QR',
+      tabMenu: 'المنيو والأسعار',
+      tabQr: 'كود الـ QR والطباعة',
+      tabSettings: 'الهوية والإعدادات',
+      tabOrders: 'الطلبات',
+      openTimeLabel: 'بيفتح الساعة (اتركه فاضي = مفتوح دايماً)',
+      closeTimeLabel: 'بيقفل الساعة',
       categories: '📂 التصنيفات',
       addCat: '+ تصنيف جديد',
       productsAndPrices: '🍔 المنتجات والأسعار',
@@ -160,6 +191,34 @@
       username: 'Username',
       password: 'Password',
       loginBtn: 'Sign In',
+      welcomeBack: 'Welcome back',
+      loginLead: 'Sign in to manage your menus, orders and QR codes.',
+      showPw: 'Show',
+      hidePw: 'Hide',
+      signingIn: 'Signing in...',
+      artLine: 'Change a price here, it’s live on the menu instantly.',
+      artSub: 'The QR on the table never changes. Menus and orders update in real time, no reprinting.',
+      platform: 'Platform',
+      overviewTitle: 'Platform overview',
+      overviewSub: 'Every menu running on Scanly.',
+      kpiRests: 'Restaurants & cafés',
+      kpiProds: 'Products on menus',
+      kpiScans: 'QR scans',
+      colName: 'Restaurant',
+      colCats: 'Categories',
+      colProds: 'Products',
+      colScans: 'Scans',
+      colOwner: 'Admin account',
+      searchRests: 'Search by name or link',
+      noMatch: 'No results',
+      noMatchSub: 'Try another name or clear the search.',
+      noRests: 'No restaurants yet',
+      noRestsSub: 'Add the first one and it gets a ready menu and QR.',
+      addRestShort: 'Add restaurant',
+      manageShort: 'Manage',
+      openMenuTitle: 'Open menu',
+      deleteTitle: 'Delete restaurant',
+      perRest: 'avg per restaurant',
       demoQuick: 'Quick Demo Login:',
       superAdmin: '⚡ Scanly Super Admin',
       logout: 'Logout',
@@ -189,15 +248,18 @@
       cancel: 'Cancel',
       createRestBtn: 'Create Restaurant & Menu',
       restCreated: 'Restaurant created',
-      backToRests: '← Restaurants',
-      previewMenu: '📱 Preview Menu',
-      statCats: '📂 Categories',
-      statProds: '🍽️ Products',
-      statAvail: '✅ Available',
-      statScans: '📱 QR Scans',
-      tabMenu: '🍽️ Menu & Prices',
-      tabQr: '📱 QR Code & Print',
-      tabSettings: '🎨 Branding & Settings',
+      backToRests: 'Restaurants',
+      previewMenu: 'Preview menu',
+      statCats: 'Categories',
+      statProds: 'Products',
+      statAvail: 'Available now',
+      statScans: 'QR scans',
+      tabMenu: 'Menu & prices',
+      tabQr: 'QR code & print',
+      tabSettings: 'Branding & settings',
+      tabOrders: 'Orders',
+      openTimeLabel: 'Opens at (empty = always open)',
+      closeTimeLabel: 'Closes at',
       categories: '📂 Categories',
       addCat: '+ New Category',
       productsAndPrices: '🍔 Products & Prices',
@@ -443,39 +505,99 @@
     }
   }
 
+  const ic = (name, size = 18) => (window.VivIcon ? window.VivIcon(name, size) : '');
+
+  const BRAND_MARK = `<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+    <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="#F7C21B" stroke-width="3"/>
+    <rect x="9" y="9" width="10" height="10" rx="3" fill="#F7C21B"/></svg>`;
+
+  /** Decorative QR-like mosaic: three finder patterns + seeded data modules, assembled once on load. */
+  function qrArtSvg() {
+    const N = 25;
+    let seed = 7;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    const finders = [[0, 0], [N - 7, 0], [0, N - 7]];
+    const finderAt = (x, y) => finders.find(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7);
+    const rects = [];
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const f = finderAt(x, y);
+        let on;
+        if (f) {
+          const ring = Math.max(Math.abs(x - f[0] - 3), Math.abs(y - f[1] - 3));
+          on = ring === 3 || ring <= 1;
+        } else {
+          on = x !== 7 && y !== 7 && x !== N - 8 && y !== N - 8 && rand() < 0.46;
+        }
+        if (!on) continue;
+        const fill = f ? '#F7C21B' : (rand() < 0.08 ? '#F7C21B' : '#FFFFFF');
+        rects.push(`<rect x="${x}" y="${y}" width=".86" height=".86" rx=".18" fill="${fill}" fill-opacity="${f ? 1 : 0.88}" style="--d:${(x + y) * 14}ms"/>`);
+      }
+    }
+    return `<svg class="qr-art" viewBox="-.5 -.5 ${N} ${N}" aria-hidden="true">${rects.join('')}</svg>`;
+  }
+
   function renderLogin(errMsg = '') {
     clearBrandTheme();
     const showDemo = location.search.includes('demo=1');
     app.innerHTML = `
-      <div class="login-wrap">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
-          <button type="button" class="btn btn-ghost btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
-        </div>
-        <div style="text-align:center;margin-bottom:20px">
-          <div style="width:54px;height:54px;border-radius:16px;background:var(--accent);color:var(--asphalt);display:inline-grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:10px">QR</div>
-          <h2 style="font-size:22px;font-weight:800">Scanly Admin</h2>
-          <p style="color:var(--muted);font-size:13.5px">${t('loginSub')}</p>
-        </div>
-        ${errMsg ? `<div style="background:rgba(248,113,113,0.16);color:#fca5a5;border:1px solid rgba(248,113,113,0.3);padding:10px;border-radius:10px;font-size:13px;margin-bottom:14px;text-align:center">${esc(errMsg)}</div>` : ''}
-        <form id="login-form" style="display:flex;flex-direction:column;gap:12px">
-          <label class="field">${t('username')}<input name="username" required placeholder="${t('username')}"></label>
-          <label class="field">${t('password')}<input name="password" type="password" required placeholder="••••••"></label>
-          <button class="btn btn-primary" type="submit" style="padding:11px">${t('loginBtn')}</button>
-        </form>
-        ${showDemo ? `<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)">
-          <div style="margin-bottom:8px;font-weight:700">${t('demoQuick')}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-ghost btn-sm" id="demo-super">Super Admin (admin)</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="demo-dopa">Dopa Beans (dopabeans)</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="demo-sham">Al-Sham (alsham)</button>
+      <main class="auth">
+        <section class="auth-form-side">
+          <div class="auth-top">
+            <span class="brand">${BRAND_MARK} Scanly</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="lang-btn">${ic('globe', 16)} ${t('langSwitch')}</button>
           </div>
-        </div>` : ''}
-      </div>
+          <div class="auth-body">
+            <h1>${t('welcomeBack')}</h1>
+            <p class="lead">${t('loginLead')}</p>
+            <form id="login-form" class="auth-form" novalidate>
+              ${errMsg ? `<div class="auth-error" role="alert">${esc(errMsg)}</div>` : ''}
+              <label class="field">${t('username')}
+                <input name="username" required autocomplete="username" autofocus>
+              </label>
+              <label class="field">${t('password')}
+                <span class="pw-wrap">
+                  <input name="password" type="password" required autocomplete="current-password">
+                  <button type="button" class="pw-toggle" id="pw-toggle" aria-pressed="false">${t('showPw')}</button>
+                </span>
+              </label>
+              <button class="btn btn-primary auth-submit" type="submit" id="login-submit">${t('loginBtn')}</button>
+            </form>
+            ${showDemo ? `<div class="auth-demo">
+              <p>${t('demoQuick')}</p>
+              <div>
+                <button type="button" class="btn btn-ghost btn-sm" id="demo-super">Super Admin</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="demo-dopa">Dopa Beans</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="demo-sham">Al-Sham</button>
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="auth-foot">© ${new Date().getFullYear()} Scanly</div>
+        </section>
+        <aside class="auth-art">
+          ${qrArtSvg()}
+          <blockquote>${t('artLine')}<span>${t('artSub')}</span></blockquote>
+        </aside>
+      </main>
     `;
 
     document.getElementById('lang-btn').onclick = () => toggleLang(() => renderLogin(errMsg));
+    const pwToggle = document.getElementById('pw-toggle');
+    pwToggle.onclick = () => {
+      const input = document.querySelector('#login-form [name="password"]');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      pwToggle.textContent = show ? t('hidePw') : t('showPw');
+      pwToggle.setAttribute('aria-pressed', String(show));
+    };
 
     const doLogin = async (username, password) => {
+      const submit = document.getElementById('login-submit');
+      submit.disabled = true;
+      submit.textContent = t('signingIn');
       try {
         await api('/api/auth/login', {
           method: 'POST',
@@ -489,7 +611,10 @@
 
     document.getElementById('login-form').onsubmit = e => {
       e.preventDefault();
-      doLogin(e.target.username.value, e.target.password.value);
+      const f = e.target;
+      if (!f.username.value.trim()) return f.username.focus();
+      if (!f.password.value) return f.password.focus();
+      doLogin(f.username.value.trim(), f.password.value);
     };
     if (showDemo) {
       document.getElementById('demo-super').onclick = () => doLogin('admin', 'admin123');
@@ -520,72 +645,116 @@
     renderLogin();
   }
 
-  function renderSuperDashboard() {
-    const totalProds = state.restaurants.reduce((s, r) => s + Number(r.products_count || 0), 0);
-    const totalScans = state.restaurants.reduce((s, r) => s + Number(r.scan_count || 0), 0);
-    app.innerHTML = `
-      <header class="topbar">
-        <div class="topbar-title">${t('superAdmin')}</div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
-          <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('logout')}</button>
-        </div>
-      </header>
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">${t('restaurantsCount')}</span><span class="stat-val">${state.restaurants.length}</span></div>
-          <div class="stat-card"><span class="stat-label">${t('totalProds')}</span><span class="stat-val">${totalProds}</span></div>
-          <div class="stat-card"><span class="stat-label">${t('totalScans')}</span><span class="stat-val">${totalScans}</span></div>
-        </div>
-        <div class="card">
-          <div class="card-title">
-            <span>${t('restaurants')}</span>
-            <button class="btn btn-primary" id="new-rest-btn">${t('addRestBtn')}</button>
-          </div>
-          <div class="grid-3">
-            ${state.restaurants.map(r => `
-              <div class="card" style="margin:0;background:var(--navy-900);display:flex;flex-direction:column;gap:12px">
-                <div style="display:flex;align-items:center;gap:12px">
-                  ${r.logo_url
-                    ? `<div class="logo-box" style="background:${esc(r.primary_color || '#0f1a33')}"><img src="${esc(r.logo_url)}" alt=""></div>`
-                    : `<div class="logo-box" style="background:${esc(r.primary_color)};color:#fff;font-weight:800;font-size:20px">${esc(L(r, 'name').slice(0, 1))}</div>`}
-                  <div>
-                    <div style="font-weight:800;font-size:16px">${esc(L(r, 'name'))}</div>
-                    <div style="font-size:12px;color:var(--muted)" dir="ltr">/m/${esc(r.slug)}</div>
-                  </div>
-                </div>
-                <div style="display:flex;gap:12px;font-size:12.5px;color:var(--muted)">
-                  <span>📂 ${r.categories_count} ${t('catsShort')}</span>
-                  <span>🍽️ ${r.products_count} ${t('prodsShort')}</span>
-                  <span>📱 ${r.scan_count} ${t('scansShort')}</span>
-                </div>
-                <div style="font-size:12px;color:var(--muted)">${t('restAdmin')}: <b>${esc(r.owner_username || '-')}</b></div>
-                <div style="display:flex;gap:8px;margin-top:auto">
-                  <button class="btn btn-dark btn-sm" style="flex:1" data-manage="${r.id}">${t('manageMenu')}</button>
-                  <a class="btn btn-ghost btn-sm" href="/m/${esc(r.slug)}" target="_blank">${t('viewMenu')}</a>
-                  <button class="btn btn-danger btn-sm" data-del="${r.id}">🗑️</button>
-                </div>
-              </div>
-            `).join('')}
+  function restRowHtml(r) {
+    const logo = r.logo_url
+      ? `<span class="rest-logo" style="background:${esc(r.primary_color || '#172033')}"><img src="${esc(r.logo_url)}" alt=""></span>`
+      : `<span class="rest-logo" style="background:${esc(r.primary_color || '#172033')}">${esc(L(r, 'name').slice(0, 1))}</span>`;
+    return `
+      <div class="rest-row">
+        <div class="rest-id">
+          ${logo}
+          <div style="min-width:0">
+            <div class="rest-name">${esc(L(r, 'name'))}</div>
+            <div class="rest-slug" dir="ltr"><a href="/m/${esc(r.slug)}" target="_blank" rel="noopener">/m/${esc(r.slug)}</a></div>
           </div>
         </div>
-      </div>
-    `;
+        <div class="rest-num">${r.categories_count}</div>
+        <div class="rest-num">${r.products_count}</div>
+        <div class="rest-num">${r.scan_count}</div>
+        <div class="rest-owner" dir="ltr">${esc(r.owner_username || '—')}</div>
+        <div class="rest-actions">
+          <button class="btn btn-ghost btn-sm" data-manage="${r.id}">${t('manageShort')}</button>
+          <a class="icon-btn" href="/m/${esc(r.slug)}" target="_blank" rel="noopener" title="${t('openMenuTitle')}" aria-label="${t('openMenuTitle')}">${ic('eye', 17)}</a>
+          <button class="icon-btn danger" data-del="${r.id}" title="${t('deleteTitle')}" aria-label="${t('deleteTitle')}">${ic('trash', 17)}</button>
+        </div>
+        <div class="rest-meta-m">
+          <span>${r.categories_count} ${t('catsShort')}</span>
+          <span>${r.products_count} ${t('prodsShort')}</span>
+          <span>${r.scan_count} ${t('scansShort')}</span>
+        </div>
+      </div>`;
+  }
 
-    document.getElementById('lang-btn').onclick = () => toggleLang(renderSuperDashboard);
-    document.getElementById('logout-btn').onclick = logout;
-    document.getElementById('new-rest-btn').onclick = openNewRestaurantModal;
+  function restListHtml() {
+    const q = (state.restSearch || '').trim().toLowerCase();
+    const rows = state.restaurants.filter(r => !q
+      || [r.name_ar, r.name_en, r.slug].some(v => String(v || '').toLowerCase().includes(q)));
+    if (!state.restaurants.length) {
+      return `<div class="empty"><b>${t('noRests')}</b>${t('noRestsSub')}</div>`;
+    }
+    if (!rows.length) return `<div class="empty"><b>${t('noMatch')}</b>${t('noMatchSub')}</div>`;
+    return `
+      <div class="rest-cols">
+        <span>${t('colName')}</span><span>${t('colCats')}</span><span>${t('colProds')}</span>
+        <span>${t('colScans')}</span><span>${t('colOwner')}</span><span></span>
+      </div>
+      ${rows.map(restRowHtml).join('')}`;
+  }
+
+  function bindRestList() {
     document.querySelectorAll('[data-manage]').forEach(b => {
       b.onclick = () => loadRestaurant(Number(b.dataset.manage));
     });
     document.querySelectorAll('[data-del]').forEach(b => {
       b.onclick = async () => {
         if (!confirm(t('confirmDelRest'))) return;
-        await api(`/api/super/restaurants/${b.dataset.del}`, { method: 'DELETE' });
-        toast(t('restDeleted'));
-        loadSuperRestaurants();
+        try {
+          await api(`/api/super/restaurants/${b.dataset.del}`, { method: 'DELETE' });
+          toast(t('restDeleted'));
+          loadSuperRestaurants();
+        } catch (err) {
+          toast(err.message);
+        }
       };
     });
+  }
+
+  function renderSuperDashboard() {
+    const rests = state.restaurants;
+    const totalProds = rests.reduce((s, r) => s + Number(r.products_count || 0), 0);
+    const totalScans = rests.reduce((s, r) => s + Number(r.scan_count || 0), 0);
+    const avg = n => (rests.length ? Math.round(n / rests.length) : 0);
+    app.innerHTML = `
+      <header class="topbar">
+        <span class="brand">${BRAND_MARK} Scanly <small>${t('platform')}</small></span>
+        <div class="topbar-actions">
+          <span class="who">${esc(state.user.display_name || state.user.username)}</span>
+          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">${ic('globe', 16)} ${t('langSwitch')}</button>
+          <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('logout')}</button>
+        </div>
+      </header>
+      <main class="page">
+        <div class="page-head">
+          <div>
+            <h1>${t('overviewTitle')}</h1>
+            <p>${t('overviewSub')}</p>
+          </div>
+          <button class="btn btn-primary btn-lg" id="new-rest-btn">${ic('plus', 17)} ${t('addRestShort')}</button>
+        </div>
+        <dl class="kpis">
+          <div class="kpi"><dt>${t('kpiRests')}</dt><dd>${rests.length}</dd></div>
+          <div class="kpi"><dt>${t('kpiProds')}</dt><dd>${totalProds}<small>${avg(totalProds)} ${t('perRest')}</small></dd></div>
+          <div class="kpi"><dt>${t('kpiScans')}</dt><dd>${totalScans}<small>${avg(totalScans)} ${t('perRest')}</small></dd></div>
+        </dl>
+        <div class="list-head">
+          <h2>${t('restaurants')} <span>(${rests.length})</span></h2>
+          <label class="search">${ic('search', 16)}
+            <input type="search" id="rest-search" placeholder="${t('searchRests')}" value="${esc(state.restSearch || '')}" aria-label="${t('searchRests')}">
+          </label>
+        </div>
+        <div class="rest-list" id="rest-list">${restListHtml()}</div>
+      </main>
+    `;
+
+    document.getElementById('lang-btn').onclick = () => toggleLang(renderSuperDashboard);
+    document.getElementById('logout-btn').onclick = logout;
+    document.getElementById('new-rest-btn').onclick = openNewRestaurantModal;
+    document.getElementById('rest-search').oninput = e => {
+      state.restSearch = e.target.value;
+      document.getElementById('rest-list').innerHTML = restListHtml();
+      bindRestList();
+    };
+    bindRestList();
   }
 
   function openNewRestaurantModal() {
@@ -640,37 +809,48 @@
   }
 
   function renderRestDashboard() {
+    if (state.stopOrders) {
+      state.stopOrders();
+      state.stopOrders = null;
+    }
     const r = state.restData.restaurant;
     const catsCount = state.restData.categories.length;
     const prodsCount = state.restData.products.length;
     const availCount = state.restData.products.filter(p => p.is_available).length;
+    const TABS = [['orders', 'bag'], ['menu', 'utensils'], ['qr', 'printer'], ['settings', 'palette']];
+    const tabKey = { orders: 'tabOrders', menu: 'tabMenu', qr: 'tabQr', settings: 'tabSettings' };
+    const logo = r.logo_url
+      ? `<span class="rest-logo rest-logo-sm"><img src="${esc(r.logo_url)}" alt=""></span>`
+      : `<span class="rest-logo rest-logo-sm">${esc(L(r, 'name').slice(0, 1))}</span>`;
     app.innerHTML = `
-      <header class="topbar">
+      <header class="topbar topbar-rest">
         <div class="topbar-title">
-          ${state.user.role === 'superadmin' ? `<button class="btn btn-ghost-dark btn-sm" id="back-super">${t('backToRests')}</button>` : ''}
-          ${r.logo_url ? `<img src="${esc(r.logo_url)}" alt="" style="max-height:34px;max-width:120px;object-fit:contain">` : ''}
-          <span>${esc(L(r, 'name'))}</span>
-          <span style="font-size:12px;opacity:.75;font-weight:700" dir="ltr">/m/${esc(r.slug)}</span>
+          ${state.user.role === 'superadmin'
+            ? `<button class="crumb" id="back-super">${BRAND_MARK}<span>${t('backToRests')}</span></button><span class="crumb-sep" aria-hidden="true">/</span>`
+            : ''}
+          ${logo}
+          <span class="rest-head">
+            <b>${esc(L(r, 'name'))}</b>
+            <a href="/m/${esc(r.slug)}" target="_blank" rel="noopener" dir="ltr">/m/${esc(r.slug)}</a>
+          </span>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">🌐 ${t('langSwitch')}</button>
-          <a class="btn btn-primary btn-sm" href="/m/${esc(r.slug)}" target="_blank">${t('previewMenu')}</a>
+          <a class="btn btn-primary btn-sm" href="/m/${esc(r.slug)}" target="_blank" rel="noopener">${ic('eye', 16)} ${t('previewMenu')}</a>
+          <button class="btn btn-ghost-dark btn-sm" id="lang-btn">${ic('globe', 16)} ${t('langSwitch')}</button>
           <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('exit')}</button>
         </div>
+        <nav class="rest-tabs" role="tablist">
+          ${TABS.map(([k, icon]) => `<button class="tab ${state.tab === k ? 'active' : ''}" data-tab="${k}" role="tab" aria-selected="${state.tab === k}">${ic(icon, 17)}<span>${t(tabKey[k])}</span></button>`).join('')}
+        </nav>
       </header>
 
       <div class="container">
-        <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">${t('statCats')}</span><span class="stat-val">${catsCount}</span></div>
-          <div class="stat-card"><span class="stat-label">${t('statProds')}</span><span class="stat-val">${prodsCount}</span></div>
-          <div class="stat-card"><span class="stat-label">${t('statAvail')}</span><span class="stat-val">${availCount}</span></div>
-          <div class="stat-card"><span class="stat-label">${t('statScans')}</span><span class="stat-val">${r.scan_count}</span></div>
-        </div>
-        <div class="tabs">
-          <button class="tab ${state.tab === 'menu' ? 'active' : ''}" data-tab="menu">${t('tabMenu')}</button>
-          <button class="tab ${state.tab === 'qr' ? 'active' : ''}" data-tab="qr">${t('tabQr')}</button>
-          <button class="tab ${state.tab === 'settings' ? 'active' : ''}" data-tab="settings">${t('tabSettings')}</button>
-        </div>
+        <dl class="kpis kpis-4">
+          <div class="kpi"><dt>${t('statCats')}</dt><dd>${catsCount}</dd></div>
+          <div class="kpi"><dt>${t('statProds')}</dt><dd>${prodsCount}</dd></div>
+          <div class="kpi"><dt>${t('statAvail')}</dt><dd>${availCount}<small class="kpi-bar"><i style="width:${prodsCount ? Math.round(availCount / prodsCount * 100) : 0}%"></i></small></dd></div>
+          <div class="kpi"><dt>${t('statScans')}</dt><dd>${r.scan_count}</dd></div>
+        </dl>
         <div id="tab-body"></div>
       </div>
     `;
@@ -690,6 +870,7 @@
     const body = document.getElementById('tab-body');
     if (state.tab === 'menu') renderMenuTab(body);
     else if (state.tab === 'qr') renderQrTab(body);
+    else if (state.tab === 'orders') state.stopOrders = window.ScanlyOrders.mount(body, { api, esc, toast, lang: state.lang, restaurant: r });
     else renderSettingsTab(body);
   }
 
@@ -1152,6 +1333,8 @@
               `).join('')}
             </div>
           </div>
+          <label class="field">${t('openTimeLabel')}<input name="open_time" type="time" value="${esc(r.open_time || '')}"></label>
+          <label class="field">${t('closeTimeLabel')}<input name="close_time" type="time" value="${esc(r.close_time || '')}"></label>
           <label class="field">${t('wifiName')}<input name="wifi_name" value="${esc(r.wifi_name)}"></label>
           <label class="field">${t('wifiPass')}<input name="wifi_pass" value="${esc(r.wifi_pass)}"></label>
           <label class="field">${t('addrAr')}<input name="address_ar" value="${esc(r.address_ar)}"></label>
@@ -1212,6 +1395,8 @@
           accept_pickup: f.accept_pickup.checked,
           accept_takeaway: f.accept_takeaway.checked,
           accept_dine_in: f.accept_dine_in.checked,
+          open_time: f.open_time.value,
+          close_time: f.close_time.value,
           wifi_name: f.wifi_name.value,
           wifi_pass: f.wifi_pass.value,
           address_ar: f.address_ar.value,

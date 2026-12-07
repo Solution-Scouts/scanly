@@ -179,7 +179,52 @@ async function run() {
     assert.strictEqual(latte.is_available, 0);
     assert.deepStrictEqual(latte.addons, [{ label_ar: 'لبن شوفان', label_en: 'Oat Milk', price: 25 }]);
 
-    console.log('All 11 Scanly integration tests passed!');
+    // 12. Opening hours logic (pure)
+    const { isOpenAt } = require('../server/orders');
+    assert.strictEqual(isOpenAt('', '', 600), true, 'no hours = always open');
+    assert.strictEqual(isOpenAt('09:00', '17:00', 600), true);
+    assert.strictEqual(isOpenAt('09:00', '17:00', 1080), false);
+    assert.strictEqual(isOpenAt('08:00', '02:00', 60), true, 'overnight: 01:00 open');
+    assert.strictEqual(isOpenAt('08:00', '02:00', 300), false, 'overnight: 05:00 closed');
+
+    // 13. Public order: unavailable product rejected, server-side pricing, tracking
+    const orderBody = {
+      items: [{ product_id: product.id, variant_id: updatedProd.variants[0].id, addon_ids: [], qty: 2, note: 'less sugar', price: 1 }],
+      order_type: 'pickup', pay_method: 'cash',
+      customer_name: 'Test', customer_phone: '01000000000',
+    };
+    const postOrder = body => fetch(`${base}/api/public/orders/testcafe`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    res = await postOrder(orderBody);
+    assert.strictEqual(res.status, 400, 'unavailable product must be rejected');
+    await fetch(`${base}/api/admin/products/${product.id}/toggle`, { method: 'PATCH', headers: { Authorization: `Bearer ${token}` } });
+    res = await postOrder(orderBody);
+    assert.strictEqual(res.status, 201);
+    const { order } = await res.json();
+    assert.strictEqual(order.total, 160, 'total computed on server, client price ignored');
+    assert.strictEqual(order.status, 'new');
+    assert.ok(/^[A-Z0-9]{8}$/.test(order.code));
+    res = await postOrder({ ...orderBody, order_type: 'dine_in', table: '' });
+    assert.strictEqual(res.status, 400, 'dine-in requires table');
+
+    // 14. Owner updates status; tracking reflects it; cross-tenant access blocked
+    res = await fetch(`${base}/api/admin/orders?restaurant_id=${restId}`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+    assert.strictEqual(res.status, 200);
+    const { orders } = await res.json();
+    assert.strictEqual(orders[0].code, order.code);
+    res = await fetch(`${base}/api/admin/orders/${orders[0].id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({ status: 'ready' }),
+    });
+    assert.strictEqual(res.status, 200);
+    res = await fetch(`${base}/api/public/orders/track/${order.code}`);
+    assert.strictEqual((await res.json()).order.status, 'ready');
+    res = await fetch(`${base}/api/admin/orders?restaurant_id=1`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+    assert.strictEqual(res.status, 403);
+
+    console.log('All 14 Scanly integration tests passed!');
   } finally {
     server.close();
     for (const f of [tmpDb, `${tmpDb}-wal`, `${tmpDb}-shm`]) {

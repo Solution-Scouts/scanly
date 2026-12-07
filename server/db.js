@@ -129,6 +129,8 @@ const CHECKOUT_COLUMNS = {
   accept_pickup: 'INTEGER DEFAULT 1',
   accept_takeaway: 'INTEGER DEFAULT 1',
   accept_dine_in: 'INTEGER DEFAULT 1',
+  open_time: "TEXT DEFAULT ''",
+  close_time: "TEXT DEFAULT ''",
 };
 for (const [col, def] of Object.entries(CHECKOUT_COLUMNS)) {
   if (!restCols.has(col)) db.exec(`ALTER TABLE restaurants ADD COLUMN ${col} ${def}`);

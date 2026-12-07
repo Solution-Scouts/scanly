@@ -48,6 +48,15 @@
       reviewTitle: 'راجع طلبك قبل الإرسال',
       editOrder: 'تعديل الطلب',
       screenshotFollows: 'هبعت سكرين التحويل حالاً',
+      closedNow: 'مقفولين دلوقتي',
+      opensAt: 'بنفتح الساعة',
+      closedCantOrder: 'المحل مقفول دلوقتي، تقدر تطلب لما نفتح',
+      reorderBtn: 'اطلب طلبك اللي فات تاني',
+      reorderMissing: 'بعض الأصناف مش متاحة دلوقتي واتشالت',
+      trackBtn: 'تابع طلبك',
+      orderNo: 'رقم الطلب',
+      trackLink: 'تابع الطلب',
+      orderFailed: 'تعذر إرسال الطلب',
       instaSendTo: 'حول المبلغ على رقم / حساب InstaPay:',
       instaNotSet: 'لم يتم تحديد رقم InstaPay بعد',
       instaScreenshotNote: 'ملاحظة: يرجى إرسال سكرين شوت التحويل على الواتساب مع الطلب.',
@@ -102,6 +111,15 @@
       reviewTitle: 'Review your order',
       editOrder: 'Edit order',
       screenshotFollows: 'Transfer screenshot coming next',
+      closedNow: 'Closed now',
+      opensAt: 'Opens at',
+      closedCantOrder: 'We are closed now — you can order once we open',
+      reorderBtn: 'Order your last order again',
+      reorderMissing: 'Some items are no longer available and were removed',
+      trackBtn: 'Track your order',
+      orderNo: 'Order',
+      trackLink: 'Track order',
+      orderFailed: 'Could not place the order',
       instaSendTo: 'Transfer to InstaPay number / handle:',
       instaNotSet: 'InstaPay number not configured yet',
       instaScreenshotNote: 'Note: Please send the transfer screenshot on WhatsApp with your order.',
@@ -149,8 +167,58 @@
     spLogo.innerHTML = r.logo_url
       ? `<img src="${esc(r.logo_url)}" alt="${esc(L(r, 'name'))}">`
       : `<div class="spl-badge">${esc(L(r, 'name'))}</div>`;
+    cart = window.ScanlyStore.loadCart(slug, data.products);
+    renderClosedBanner();
     render();
+    updateCartBar();
     hideSplash();
+    const trackCode = new URLSearchParams(location.search).get('order');
+    if (/^[A-Z0-9]{8}$/.test(trackCode || '')) openTracking(trackCode);
+  }
+
+  function renderClosedBanner() {
+    const r = data.restaurant;
+    if (r.is_open !== false) return;
+    document.getElementById('app').insertAdjacentHTML('beforebegin', `
+      <div class="closed-banner">${window.VivIcon ? window.VivIcon('bulb', 18) : ''}
+        <b>${t('closedNow')}</b>${r.open_time ? `<span>· ${t('opensAt')} <bdi dir="ltr">${esc(r.open_time)}</bdi></span>` : ''}
+      </div>`);
+  }
+
+  function openTracking(code) {
+    window.ScanlyTrack.open(code, {
+      modal: document.getElementById('cart-modal'),
+      sheet: document.getElementById('cart-sheet'),
+      slug, lang, esc, L, cur, toast,
+      ic: (n, s) => (window.VivIcon ? window.VivIcon(n, s) : ''),
+      onUpdate: renderFloat,
+      onClose: renderFloat,
+    });
+  }
+
+  function renderFloat() {
+    const box = document.getElementById('float-actions');
+    if (!box || !data) return;
+    const active = window.ScanlyStore.getActiveOrder(slug);
+    const last = cart.length ? null : window.ScanlyStore.loadLastOrder(slug, data.products);
+    const ic = n => (window.VivIcon ? window.VivIcon(n, 17) : '');
+    box.innerHTML = [
+      active ? `<button type="button" class="float-pill track" id="float-track"><span class="trk-pulse"></span>${t('trackBtn')} <bdi dir="ltr">#${active.number}</bdi></button>` : '',
+      last && last.items.length ? `<button type="button" class="float-pill" id="float-reorder">${ic('sparkle')}${t('reorderBtn')}</button>` : '',
+    ].join('');
+    box.classList.toggle('lifted', cart.length > 0);
+    const trackBtn = document.getElementById('float-track');
+    if (trackBtn) trackBtn.onclick = () => openTracking(active.code);
+    const reBtn = document.getElementById('float-reorder');
+    if (reBtn) {
+      reBtn.onclick = () => {
+        cart = last.items;
+        if (last.missing) toast(t('reorderMissing'));
+        render();
+        updateCartBar();
+        openCartModal();
+      };
+    }
   }
 
   function applyTheme() {
@@ -462,6 +530,8 @@
   }
 
   function updateCartBar() {
+    if (data) window.ScanlyStore.saveCart(slug, cart);
+    renderFloat();
     const bar = document.getElementById('cart-bar');
     const waEnabled = data && data.restaurant.whatsapp_enabled && data.restaurant.whatsapp;
     if (!waEnabled || !cart.length) {
@@ -621,7 +691,9 @@
           <span>${t('total')}</span>
           <span style="color:var(--accent-d)">${cartTotal()} ${cur()}</span>
         </div>
-        <button class="primary-btn" id="review-btn">${t('reviewBtn')}</button>
+        ${r.is_open === false
+          ? `<div class="closed-note">${t('closedCantOrder')}</div>`
+          : `<button class="primary-btn" id="review-btn">${t('reviewBtn')}</button>`}
       `;
       bindEdit();
     }
@@ -664,7 +736,8 @@
           updateCartBar();
         };
       });
-      document.getElementById('review-btn').onclick = goToReview;
+      const reviewBtn = document.getElementById('review-btn');
+      if (reviewBtn) reviewBtn.onclick = goToReview;
     }
 
     function goToReview() {
@@ -723,9 +796,10 @@
       document.getElementById('send-wa-btn').onclick = sendWhatsApp;
     }
 
-    function buildMessage() {
+    function buildMessage(order) {
       return [
         `*${L(r, 'name')}*`,
+        order ? `🧾 ${t('orderNo')} #${order.number}` : null,
         `👤 ${st.name.trim()}`,
         `📞 ${st.phone.trim()}`,
         `📦 ${typeText()}`,
@@ -740,12 +814,62 @@
         `*${t('total')}: ${cartTotal()} ${cur()}*`,
         st.notes.trim() ? `📝 ${st.notes.trim()}` : null,
         TRANSFER[st.payMethod] ? `📸 ${t('screenshotFollows')}` : null,
+        order ? `🔗 ${t('trackLink')}: ${location.origin}/m/${slug}?order=${order.code}` : null,
       ].filter(Boolean).join('\n');
     }
 
-    function sendWhatsApp() {
-      const waPhone = String(r.whatsapp || '').replace(/[^0-9]/g, '');
-      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(buildMessage())}`, '_blank');
+    async function placeOrder() {
+      const res = await fetch(`/api/public/orders/${encodeURIComponent(slug)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: window.ScanlyStore.toOrderItems(cart),
+          order_type: st.orderType,
+          table: st.table.trim(),
+          pay_method: st.payMethod,
+          customer_name: st.name.trim(),
+          customer_phone: st.phone.trim(),
+          notes: st.notes.trim(),
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(res.status === 409 ? t('closedCantOrder') : `${t('orderFailed')}: ${body.error || res.status}`);
+        err.blocking = res.status === 409 || res.status === 400;
+        throw err;
+      }
+      return body.order;
+    }
+
+    async function sendWhatsApp() {
+      const btn = document.getElementById('send-wa-btn');
+      btn.disabled = true;
+      // Open the tab synchronously (inside the click) so popup blockers allow it.
+      const win = window.open('', '_blank');
+      const waUrl = order => `https://wa.me/${String(r.whatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(buildMessage(order))}`;
+      let order = null;
+      try {
+        order = await placeOrder();
+      } catch (err) {
+        toast(err.message);
+        if (err.blocking) {
+          if (win) win.close();
+          btn.disabled = false;
+          return;
+        }
+      }
+      if (win) win.location.href = waUrl(order);
+      else window.location.href = waUrl(order);
+      window.ScanlyStore.saveLastOrder(slug, cart);
+      cart = [];
+      render();
+      updateCartBar();
+      if (order) {
+        window.ScanlyStore.setActiveOrder(slug, { code: order.code, number: order.number, status: order.status });
+        openTracking(order.code);
+      } else {
+        close();
+      }
     }
 
     function draw() {
