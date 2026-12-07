@@ -156,15 +156,28 @@ function getFullMenuBySlug(slug, incrementScan = false) {
     ORDER BY pv.sort_order ASC, pv.id ASC
   `).all(rest.id);
 
+  const addons = db.prepare(`
+    SELECT pa.* FROM product_addons pa
+    JOIN products p ON p.id = pa.product_id
+    WHERE p.restaurant_id = ?
+    ORDER BY pa.sort_order ASC, pa.id ASC
+  `).all(rest.id);
+
   const varByProd = new Map();
   for (const v of variants) {
     if (!varByProd.has(v.product_id)) varByProd.set(v.product_id, []);
     varByProd.get(v.product_id).push(v);
   }
+  const addonByProd = new Map();
+  for (const a of addons) {
+    if (!addonByProd.has(a.product_id)) addonByProd.set(a.product_id, []);
+    addonByProd.get(a.product_id).push(a);
+  }
 
   const prodsWithVars = products.map(p => ({
     ...p,
     variants: varByProd.get(p.id) || [],
+    addons: addonByProd.get(p.id) || [],
   }));
 
   return { restaurant: rest, categories, products: prodsWithVars };
@@ -374,15 +387,26 @@ async function handleApi(req, res, url) {
         WHERE p.restaurant_id = ?
         ORDER BY pv.sort_order ASC, pv.id ASC
       `).all(restId);
+      const addons = db.prepare(`
+        SELECT pa.* FROM product_addons pa
+        JOIN products p ON p.id = pa.product_id
+        WHERE p.restaurant_id = ?
+        ORDER BY pa.sort_order ASC, pa.id ASC
+      `).all(restId);
       const varMap = new Map();
       for (const v of variants) {
         if (!varMap.has(v.product_id)) varMap.set(v.product_id, []);
         varMap.get(v.product_id).push(v);
       }
+      const addonMap = new Map();
+      for (const a of addons) {
+        if (!addonMap.has(a.product_id)) addonMap.set(a.product_id, []);
+        addonMap.get(a.product_id).push(a);
+      }
       return sendJson(res, 200, {
         restaurant,
         categories,
-        products: products.map(p => ({ ...p, variants: varMap.get(p.id) || [] })),
+        products: products.map(p => ({ ...p, variants: varMap.get(p.id) || [], addons: addonMap.get(p.id) || [] })),
       });
     }
 
@@ -391,11 +415,35 @@ async function handleApi(req, res, url) {
       const cur = db.prepare('SELECT * FROM restaurants WHERE id = ?').get(restId);
       if (!cur) return sendError(res, 404, 'Not found');
 
+      const instapayLink = body.instapay_link !== undefined ? String(body.instapay_link || '').trim() : cur.instapay_link;
+      if (instapayLink && !/^https:\/\/[^\s"'<>]+$/i.test(instapayLink)) {
+        return sendError(res, 400, 'InstaPay link must start with https://');
+      }
+      const flag = (key) => (body[key] !== undefined ? (body[key] ? 1 : 0) : cur[key]);
+      const vodafoneCash = body.vodafone_cash !== undefined
+        ? String(body.vodafone_cash || '').replace(/[^0-9+]/g, '').slice(0, 20)
+        : cur.vodafone_cash;
+      db.prepare(`
+        UPDATE restaurants SET
+          instapay_link = ?, vodafone_cash = ?, accept_vodafone = ?,
+          accept_pickup = ?, accept_takeaway = ?, accept_dine_in = ?
+        WHERE id = ?
+      `).run(
+        instapayLink,
+        vodafoneCash,
+        flag('accept_vodafone'),
+        flag('accept_pickup'),
+        flag('accept_takeaway'),
+        flag('accept_dine_in'),
+        restId
+      );
+
       db.prepare(`
         UPDATE restaurants SET
           name_ar = ?, name_en = ?, tagline_ar = ?, tagline_en = ?,
           logo_url = ?, cover_url = ?, primary_color = ?, accent_color = ?,
           currency_ar = ?, currency_en = ?, whatsapp = ?, whatsapp_enabled = ?,
+          instapay_handle = ?, accept_cash = ?, accept_instapay = ?,
           wifi_name = ?, wifi_pass = ?, address_ar = ?, address_en = ?,
           is_active = ?, updated_at = datetime('now')
         WHERE id = ?
@@ -412,6 +460,9 @@ async function handleApi(req, res, url) {
         body.currency_en ?? cur.currency_en,
         body.whatsapp ?? cur.whatsapp,
         body.whatsapp_enabled !== undefined ? (body.whatsapp_enabled ? 1 : 0) : cur.whatsapp_enabled,
+        body.instapay_handle ?? cur.instapay_handle,
+        body.accept_cash !== undefined ? (body.accept_cash ? 1 : 0) : cur.accept_cash,
+        body.accept_instapay !== undefined ? (body.accept_instapay ? 1 : 0) : cur.accept_instapay,
         body.wifi_name ?? cur.wifi_name,
         body.wifi_pass ?? cur.wifi_pass,
         body.address_ar ?? cur.address_ar,
@@ -499,11 +550,20 @@ async function handleApi(req, res, url) {
       variants.forEach((v, idx) => {
         insVar.run(pid, String(v.label_ar || 'عادي'), String(v.label_en || v.label_ar || 'Standard'), Number(v.price || 0), idx + 1);
       });
+      if (Array.isArray(body.addons) && body.addons.length) {
+        const insAddon = db.prepare('INSERT INTO product_addons (product_id, label_ar, label_en, price, sort_order) VALUES (?, ?, ?, ?, ?)');
+        body.addons.forEach((a, idx) => {
+          const lAr = String(a.label_ar || '').trim();
+          if (!lAr) return;
+          insAddon.run(pid, lAr, String(a.label_en || lAr), Number(a.price || 0), idx + 1);
+        });
+      }
       db.exec('COMMIT');
 
       const prod = db.prepare('SELECT * FROM products WHERE id = ?').get(pid);
       const pVars = db.prepare('SELECT * FROM product_variants WHERE product_id = ? ORDER BY sort_order ASC').all(pid);
-      return sendJson(res, 201, { product: { ...prod, variants: pVars } });
+      const pAddons = db.prepare('SELECT * FROM product_addons WHERE product_id = ? ORDER BY sort_order ASC').all(pid);
+      return sendJson(res, 201, { product: { ...prod, variants: pVars, addons: pAddons } });
     } catch (e) {
       db.exec('ROLLBACK');
       throw e;
@@ -557,11 +617,21 @@ async function handleApi(req, res, url) {
             insVar.run(pid, String(v.label_ar || 'عادي'), String(v.label_en || v.label_ar || 'Standard'), Number(v.price || 0), idx + 1);
           });
         }
+        if (Array.isArray(body.addons)) {
+          db.prepare('DELETE FROM product_addons WHERE product_id = ?').run(pid);
+          const insAddon = db.prepare('INSERT INTO product_addons (product_id, label_ar, label_en, price, sort_order) VALUES (?, ?, ?, ?, ?)');
+          body.addons.forEach((a, idx) => {
+            const lAr = String(a.label_ar || '').trim();
+            if (!lAr) return;
+            insAddon.run(pid, lAr, String(a.label_en || lAr), Number(a.price || 0), idx + 1);
+          });
+        }
         db.exec('COMMIT');
 
         const updated = db.prepare('SELECT * FROM products WHERE id = ?').get(pid);
         const pVars = db.prepare('SELECT * FROM product_variants WHERE product_id = ? ORDER BY sort_order ASC').all(pid);
-        return sendJson(res, 200, { product: { ...updated, variants: pVars } });
+        const pAddons = db.prepare('SELECT * FROM product_addons WHERE product_id = ? ORDER BY sort_order ASC').all(pid);
+        return sendJson(res, 200, { product: { ...updated, variants: pVars, addons: pAddons } });
       } catch (e) {
         db.exec('ROLLBACK');
         throw e;

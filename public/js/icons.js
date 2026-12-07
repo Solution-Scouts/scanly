@@ -34,6 +34,11 @@
     note: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="currentColor" fill-opacity=".14"/>',
     bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z" fill="currentColor" fill-opacity=".18"/>',
     drink: '<path d="M7 3h10l-1.3 17.1a2 2 0 0 1-2 1.9h-3.4a2 2 0 0 1-2-1.9z" fill="currentColor" fill-opacity=".16"/><path d="M7.5 9h9"/>',
+    bag: '<path d="M5 8h14l-1 12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".16"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+    takeaway: '<path d="M4 9h16l-2 11a2 2 0 0 1-2 1.7H8A2 2 0 0 1 6 20z" fill="currentColor" fill-opacity=".16"/><path d="m3 9 3-5h12l3 5M9 4l1 5M15 4l-1 5"/>',
+    cash: '<rect x="2" y="6" width="20" height="12" rx="2.5" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+    wallet: '<path d="M3 7a2 2 0 0 1 2-2h13v4" /><rect x="3" y="7" width="18" height="13" rx="2.5" fill="currentColor" fill-opacity=".16"/><path d="M16.5 13.5h.01M21 11h-4a2.5 2.5 0 0 0 0 5h4"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
   };
 
   const MAP = {
@@ -70,9 +75,15 @@
     '📝': 'note',
     '💡': 'bulb',
     '🥤': 'drink',
+    '🛍️': 'bag', '🛍': 'bag',
+    '🥡': 'takeaway',
+    '💵': 'cash',
+    '📲': 'wallet',
   };
 
   const icon = name => `<svg class="viv-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.18em;flex-shrink:0">${SVG[name]}</svg>`;
+
+  window.VivIcon = (name, size = 18) => (SVG[name] ? icon(name).replace(/width="18" height="18"/, `width="${size}" height="${size}"`) : '');
 
   const KEYS = Object.keys(MAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const RE = new RegExp(`(${KEYS.join('|')})\\uFE0F?`, 'gu');

@@ -103,6 +103,10 @@
       sizeArPh: 'الحجم عربي',
       sizeEnPh: 'Size EN',
       pricePh: 'السعر',
+      addonsTitle: 'الإضافات الاختيارية (Add-ons)',
+      addAddon: '+ إضافة أخرى',
+      addonArPh: 'الإضافة عربي',
+      addonEnPh: 'Extra EN',
       saveProd: 'حفظ المنتج',
       imgUploaded: 'تم رفع الصورة وضغطها بنجاح',
       prodSaved: 'تم حفظ المنتج',
@@ -125,6 +129,21 @@
       waEnableLabel: 'تفعيل الطلب عبر واتساب',
       waOn: 'مفعّل (منيو + سلة واتساب)',
       waOff: 'معطّل (عرض المنيو فقط)',
+      instapayLabel: 'رقم أو حساب InstaPay للتحويل',
+      acceptCashLabel: 'قبول الدفع كاش عند الاستلام',
+      acceptInstaLabel: 'قبول الدفع عبر InstaPay',
+      instaLinkLabel: 'لينك InstaPay المباشر (اختياري، يبدأ بـ https://)',
+      vodafoneLabel: 'رقم فودافون كاش',
+      acceptVodafoneLabel: 'قبول الدفع عبر فودافون كاش',
+      orderTypesTitle: 'أنواع الطلب المتاحة للعميل',
+      pickupType: 'استلام',
+      takeawayType: 'تيك أواي',
+      dineInType: 'داخل المكان',
+      needOneType: 'لازم تفعّل نوع طلب واحد على الأقل',
+      tableQrLabel: 'رقم الترابيزة (اختياري — يطبع QR خاص بالترابيزة)',
+      tableWord: 'ترابيزة',
+      enabled: 'مفعّل',
+      disabled: 'معطّل',
       wifiName: 'اسم الواي فاي للضيوف',
       wifiPass: 'باسورد الواي فاي',
       addrAr: 'العنوان (عربي)',
@@ -222,6 +241,10 @@
       sizeArPh: 'Size AR',
       sizeEnPh: 'Size EN',
       pricePh: 'Price',
+      addonsTitle: 'Optional Add-ons / Extras',
+      addAddon: '+ Add Extra',
+      addonArPh: 'Extra AR',
+      addonEnPh: 'Extra EN',
       saveProd: 'Save Product',
       imgUploaded: 'Image compressed & uploaded',
       prodSaved: 'Product saved',
@@ -244,6 +267,21 @@
       waEnableLabel: 'WhatsApp Ordering',
       waOn: 'Enabled (Menu + WhatsApp Cart)',
       waOff: 'Disabled (View-Only Menu)',
+      instapayLabel: 'InstaPay Handle / Link (optional)',
+      acceptCashLabel: 'Accept Cash on Pickup',
+      acceptInstaLabel: 'Accept InstaPay',
+      instaLinkLabel: 'InstaPay direct link (optional, starts with https://)',
+      vodafoneLabel: 'Vodafone Cash Number',
+      acceptVodafoneLabel: 'Accept Vodafone Cash',
+      orderTypesTitle: 'Order types available to customers',
+      pickupType: 'Pickup',
+      takeawayType: 'Takeaway',
+      dineInType: 'Dine-in',
+      needOneType: 'Enable at least one order type',
+      tableQrLabel: 'Table number (optional — prints a table-specific QR)',
+      tableWord: 'Table',
+      enabled: 'Enabled',
+      disabled: 'Disabled',
       wifiName: 'Guest Wi-Fi Name',
       wifiPass: 'Wi-Fi Password',
       addrAr: 'Address (Arabic)',
@@ -815,6 +853,7 @@
     let variants = prod && prod.variants.length
       ? prod.variants.map(v => ({ ...v }))
       : [{ label_ar: 'عادي', label_en: 'Standard', price: 0 }];
+    let addons = prod && Array.isArray(prod.addons) ? prod.addons.map(a => ({ ...a })) : [];
     let imageUrl = prod ? prod.image_url : '';
 
     openModal(`
@@ -861,6 +900,13 @@
           </div>
           <div id="vars-list" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:13.5px">${t('addonsTitle')}</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-addon-btn">${t('addAddon')}</button>
+          </div>
+          <div id="addons-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
           <button type="button" class="btn btn-ghost" id="cancel-modal">${t('cancel')}</button>
           <button type="submit" class="btn btn-primary">${t('saveProd')}</button>
@@ -894,6 +940,34 @@
     document.getElementById('add-var-btn').onclick = () => {
       variants.push({ label_ar: 'كبير', label_en: 'Large', price: 0 });
       renderVars();
+    };
+
+    const renderAddons = () => {
+      const box = document.getElementById('addons-list');
+      box.innerHTML = addons.map((a, i) => `
+        <div style="display:grid;grid-template-columns:1fr 1fr 100px auto;gap:6px;align-items:center">
+          <input placeholder="${t('addonArPh')}" value="${esc(a.label_ar)}" data-ai="${i}" data-af="label_ar">
+          <input placeholder="${t('addonEnPh')}" value="${esc(a.label_en)}" data-ai="${i}" data-af="label_en">
+          <input type="number" step="0.5" placeholder="${t('pricePh')}" value="${a.price}" data-ai="${i}" data-af="price">
+          <button type="button" class="btn btn-danger btn-sm" data-adel="${i}">✕</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('input').forEach(inp => {
+        inp.oninput = () => {
+          const i = Number(inp.dataset.ai);
+          const f = inp.dataset.af;
+          addons[i][f] = f === 'price' ? Number(inp.value) : inp.value;
+        };
+      });
+      box.querySelectorAll('[data-adel]').forEach(b => {
+        b.onclick = () => { addons.splice(Number(b.dataset.adel), 1); renderAddons(); };
+      });
+    };
+    renderAddons();
+
+    document.getElementById('add-addon-btn').onclick = () => {
+      addons.push({ label_ar: '', label_en: '', price: 0 });
+      renderAddons();
     };
 
     const syncImgPreview = url => {
@@ -942,6 +1016,7 @@
         desc_en: f.desc_en.value,
         image_url: imageUrl,
         variants,
+        addons: addons.filter(a => String(a.label_ar || '').trim()),
       };
       if (prod) await api(`/api/admin/products/${prod.id}`, { method: 'PUT', body: JSON.stringify(payload) });
       else await api('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) });
@@ -955,9 +1030,13 @@
     const r = state.restData.restaurant;
     const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const wifiOrigin = state.network.ips.length ? `http://${state.network.ips[0]}:${state.network.port}` : location.origin;
-    let qrUrl = `${isLocal ? wifiOrigin : location.origin}/m/${r.slug}`;
+    let baseUrl = `${isLocal ? wifiOrigin : location.origin}/m/${r.slug}`;
+    let tableNo = '';
+    let qrUrl = baseUrl;
 
     const drawQr = () => {
+      qrUrl = tableNo ? `${baseUrl}?t=${encodeURIComponent(tableNo)}` : baseUrl;
+      const tableBadge = tableNo ? `<div style="display:inline-block;background:${esc(r.accent_color)};color:${esc(r.primary_color)};font-weight:800;padding:4px 14px;border-radius:999px">${t('tableWord')} ${esc(tableNo)}</div>` : '';
       const svgSrc = `/qr.svg?text=${encodeURIComponent(qrUrl)}&dark=${encodeURIComponent(r.primary_color || '#0f172a')}`;
       root.innerHTML = `
         <div class="grid-2">
@@ -966,6 +1045,7 @@
               ${r.logo_url ? `<div style="background:${esc(r.primary_color)};padding:8px 16px;border-radius:12px"><img src="${esc(r.logo_url)}" style="max-height:46px;max-width:140px;object-fit:contain"></div>` : ''}
               <div style="font-size:22px;font-weight:800;color:${esc(r.primary_color)}">${esc(L(r, 'name'))}</div>
               <div style="font-size:14px;font-weight:700;color:${esc(r.accent_color)}">${t('scanPrompt')}</div>
+              ${tableBadge}
               <img class="qr-img" src="${svgSrc}" alt="QR Code">
               <div style="font-size:12px;color:#64748b;direction:ltr">${esc(qrUrl)}</div>
             </div>
@@ -974,11 +1054,14 @@
             <h3 style="font-size:18px;font-weight:800">${t('qrTitle')}</h3>
             <p style="font-size:13.5px;color:var(--muted);line-height:1.7">${t('qrDesc')}</p>
             <label class="field">${t('qrUrlLabel')}
-              <input id="qr-url-input" dir="ltr" value="${esc(qrUrl)}">
+              <input id="qr-url-input" dir="ltr" value="${esc(baseUrl)}">
+            </label>
+            <label class="field">${t('tableQrLabel')}
+              <input id="qr-table-input" inputmode="numeric" maxlength="6" placeholder="5" value="${esc(tableNo)}">
             </label>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-primary" id="print-poster">${t('printPoster')}</button>
-              <a class="btn btn-dark" href="${svgSrc}" download="qr-${esc(r.slug)}.svg">${t('downloadSvg')}</a>
+              <a class="btn btn-dark" href="${svgSrc}" download="qr-${esc(r.slug)}${tableNo ? '-t' + esc(tableNo) : ''}.svg">${t('downloadSvg')}</a>
               <button class="btn btn-ghost" id="copy-link">${t('copyLink')}</button>
             </div>
             ${isLocal && state.network.ips.length ? `<div style="background:var(--pill-bg, rgba(249,195,1,0.12));color:var(--pill-fg, #fde047);border:1px solid var(--pill-border, rgba(249,195,1,0.25));padding:10px 12px;border-radius:10px;font-size:12.5px">${t('wifiTip')} (<b>${esc(wifiOrigin)}</b>) ${t('wifiTipEnd')}</div>` : ''}
@@ -987,7 +1070,11 @@
       `;
 
       document.getElementById('qr-url-input').onchange = e => {
-        qrUrl = e.target.value.trim() || qrUrl;
+        baseUrl = e.target.value.trim() || baseUrl;
+        drawQr();
+      };
+      document.getElementById('qr-table-input').onchange = e => {
+        tableNo = e.target.value.replace(/[^0-9A-Za-z-]/g, '').slice(0, 6);
         drawQr();
       };
       document.getElementById('copy-link').onclick = () => {
@@ -1004,6 +1091,7 @@
             ${r.logo_url ? `<div style="display:inline-block;background:${esc(r.primary_color)};padding:8px 18px;border-radius:12px;margin-bottom:6px"><img src="${esc(r.logo_url)}" style="max-height:18mm;max-width:50mm;object-fit:contain"></div><br>` : ''}
             <div style="font-size:26px;font-weight:800;color:${esc(r.primary_color)}">${esc(L(r, 'name'))}</div>
             <div style="font-size:16px;font-weight:700;color:${esc(r.accent_color)};margin-top:4px">${t('scanPrompt')}</div>
+            ${tableNo ? `<div style="margin-top:6px">${tableBadge}</div>` : ''}
             <img class="qr" src="${svgSrc}">
             <div style="font-size:11px;color:#64748b;direction:ltr">${esc(qrUrl)}</div>
           </div><script>setTimeout(()=>window.print(),400)<\/script></body></html>`);
@@ -1036,6 +1124,34 @@
               <option value="0" ${!r.whatsapp_enabled ? 'selected' : ''}>${t('waOff')}</option>
             </select>
           </label>
+          <label class="field">${t('instapayLabel')}<input name="instapay_handle" dir="ltr" placeholder="name@instapay" value="${esc(r.instapay_handle || '')}"></label>
+          <label class="field">${t('acceptCashLabel')}
+            <select name="accept_cash">
+              <option value="1" ${r.accept_cash !== 0 ? 'selected' : ''}>${t('enabled')}</option>
+              <option value="0" ${r.accept_cash === 0 ? 'selected' : ''}>${t('disabled')}</option>
+            </select>
+          </label>
+          <label class="field">${t('acceptInstaLabel')}
+            <select name="accept_instapay">
+              <option value="1" ${r.accept_instapay !== 0 ? 'selected' : ''}>${t('enabled')}</option>
+              <option value="0" ${r.accept_instapay === 0 ? 'selected' : ''}>${t('disabled')}</option>
+            </select>
+          </label>
+          <label class="field">${t('instaLinkLabel')}<input name="instapay_link" type="url" dir="ltr" pattern="https://.*" placeholder="https://ipn.eg/S/..." value="${esc(r.instapay_link || '')}"></label>
+          <label class="field">${t('vodafoneLabel')}<input name="vodafone_cash" type="tel" dir="ltr" placeholder="010xxxxxxxx" value="${esc(r.vodafone_cash || '')}"></label>
+          <label class="field">${t('acceptVodafoneLabel')}
+            <select name="accept_vodafone">
+              <option value="1" ${r.accept_vodafone === 1 ? 'selected' : ''}>${t('enabled')}</option>
+              <option value="0" ${r.accept_vodafone !== 1 ? 'selected' : ''}>${t('disabled')}</option>
+            </select>
+          </label>
+          <div class="field">${t('orderTypesTitle')}
+            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-weight:600">
+              ${[['accept_pickup', 'pickupType'], ['accept_takeaway', 'takeawayType'], ['accept_dine_in', 'dineInType']].map(([k, lbl]) => `
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" name="${k}" ${r[k] !== 0 ? 'checked' : ''} style="width:auto"> ${t(lbl)}</label>
+              `).join('')}
+            </div>
+          </div>
           <label class="field">${t('wifiName')}<input name="wifi_name" value="${esc(r.wifi_name)}"></label>
           <label class="field">${t('wifiPass')}<input name="wifi_pass" value="${esc(r.wifi_pass)}"></label>
           <label class="field">${t('addrAr')}<input name="address_ar" value="${esc(r.address_ar)}"></label>
@@ -1070,6 +1186,10 @@
     document.getElementById('settings-form').onsubmit = async e => {
       e.preventDefault();
       const f = e.target;
+      if (!f.accept_pickup.checked && !f.accept_takeaway.checked && !f.accept_dine_in.checked) {
+        return toast(t('needOneType'));
+      }
+      try {
       await api(`/api/admin/restaurant/${r.id}`, {
         method: 'PUT',
         body: JSON.stringify({
@@ -1083,6 +1203,15 @@
           currency_en: f.currency_en.value,
           whatsapp: f.whatsapp.value,
           whatsapp_enabled: f.whatsapp_enabled.value === '1',
+          instapay_handle: f.instapay_handle.value,
+          accept_cash: f.accept_cash.value === '1',
+          accept_instapay: f.accept_instapay.value === '1',
+          instapay_link: f.instapay_link.value.trim(),
+          vodafone_cash: f.vodafone_cash.value,
+          accept_vodafone: f.accept_vodafone.value === '1',
+          accept_pickup: f.accept_pickup.checked,
+          accept_takeaway: f.accept_takeaway.checked,
+          accept_dine_in: f.accept_dine_in.checked,
           wifi_name: f.wifi_name.value,
           wifi_pass: f.wifi_pass.value,
           address_ar: f.address_ar.value,
@@ -1090,6 +1219,9 @@
           logo_url: logoUrl,
         }),
       });
+      } catch (err) {
+        return alert(err.message);
+      }
       toast(t('settingsSaved'));
       await loadRestaurant(r.id);
     };

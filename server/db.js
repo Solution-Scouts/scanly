@@ -44,6 +44,9 @@ db.exec(`
     currency_en TEXT DEFAULT 'EGP',
     whatsapp TEXT DEFAULT '',
     whatsapp_enabled INTEGER DEFAULT 1,
+    instapay_handle TEXT DEFAULT '',
+    accept_cash INTEGER DEFAULT 1,
+    accept_instapay INTEGER DEFAULT 1,
     wifi_name TEXT DEFAULT '',
     wifi_pass TEXT DEFAULT '',
     address_ar TEXT DEFAULT '',
@@ -103,7 +106,33 @@ db.exec(`
     price REAL NOT NULL DEFAULT 0,
     sort_order INTEGER DEFAULT 0
   );
+
+  CREATE TABLE IF NOT EXISTS product_addons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    label_ar TEXT NOT NULL,
+    label_en TEXT NOT NULL,
+    price REAL NOT NULL DEFAULT 0,
+    sort_order INTEGER DEFAULT 0
+  );
 `);
+
+// Safe schema migration for existing DBs
+const restCols = new Set(db.prepare('PRAGMA table_info(restaurants)').all().map(c => c.name));
+if (!restCols.has('instapay_handle')) db.exec("ALTER TABLE restaurants ADD COLUMN instapay_handle TEXT DEFAULT ''");
+if (!restCols.has('accept_cash')) db.exec('ALTER TABLE restaurants ADD COLUMN accept_cash INTEGER DEFAULT 1');
+if (!restCols.has('accept_instapay')) db.exec('ALTER TABLE restaurants ADD COLUMN accept_instapay INTEGER DEFAULT 1');
+const CHECKOUT_COLUMNS = {
+  instapay_link: "TEXT DEFAULT ''",
+  vodafone_cash: "TEXT DEFAULT ''",
+  accept_vodafone: 'INTEGER DEFAULT 0',
+  accept_pickup: 'INTEGER DEFAULT 1',
+  accept_takeaway: 'INTEGER DEFAULT 1',
+  accept_dine_in: 'INTEGER DEFAULT 1',
+};
+for (const [col, def] of Object.entries(CHECKOUT_COLUMNS)) {
+  if (!restCols.has(col)) db.exec(`ALTER TABLE restaurants ADD COLUMN ${col} ${def}`);
+}
 
 function seedIfEmpty() {
   const count = db.prepare('SELECT COUNT(*) AS c FROM users').get().c;
@@ -257,5 +286,54 @@ db.prepare(`
       tagline_en = 'Pick ← Send ← Enjoy your order'
   WHERE slug = 'dopabeans' AND logo_url = ''
 `).run();
+
+// Seed sample add-ons on Dopa Beans coffee drinks if none exist yet
+if (db.prepare('SELECT COUNT(*) AS c FROM product_addons').get().c === 0) {
+  const dopaDrinks = db.prepare(`
+    SELECT p.id FROM products p
+    JOIN restaurants r ON r.id = p.restaurant_id
+    WHERE r.slug = 'dopabeans' AND (p.name_en LIKE '%Latte%' OR p.name_en LIKE '%Macchiato%')
+  `).all();
+  const insAddon = db.prepare('INSERT INTO product_addons (product_id, label_ar, label_en, price, sort_order) VALUES (?, ?, ?, ?, ?)');
+  const sampleAddons = [
+    ['إكسترا شوت إسبريسو', 'Extra Espresso Shot', 20],
+    ['حليب شوفان', 'Oat Milk', 25],
+    ['صوص كراميل', 'Caramel Drizzle', 15],
+    ['بدون سكر', 'Sugar Free', 0],
+  ];
+  for (const row of dopaDrinks) {
+    sampleAddons.forEach((a, idx) => insAddon.run(row.id, a[0], a[1], a[2], idx + 1));
+  }
+}
+
+// Also ensure Al-Sham demo products have sample add-ons if none exist for alsham yet
+const alshamAddonsCount = db.prepare(`
+  SELECT COUNT(*) AS c FROM product_addons pa
+  JOIN products p ON p.id = pa.product_id
+  JOIN restaurants r ON r.id = p.restaurant_id
+  WHERE r.slug = 'alsham'
+`).get().c;
+if (alshamAddonsCount === 0) {
+  const shamItems = db.prepare(`
+    SELECT p.id FROM products p
+    JOIN restaurants r ON r.id = p.restaurant_id
+    WHERE r.slug = 'alsham' AND (p.name_en LIKE '%Grill%' OR p.name_en LIKE '%Kofta%' OR p.name_en LIKE '%Shawarma%')
+  `).all();
+  const insAddon = db.prepare('INSERT INTO product_addons (product_id, label_ar, label_en, price, sort_order) VALUES (?, ?, ?, ?, ?)');
+  const shamAddons = [
+    ['تومية إضافية', 'Extra Garlic Sauce', 10],
+    ['طحينة إضافية', 'Extra Tahini', 10],
+    ['بطاطس محمرة', 'French Fries', 30],
+    ['بدون مخلل', 'No Pickles', 0],
+  ];
+  for (const row of shamItems) {
+    shamAddons.forEach((a, idx) => insAddon.run(row.id, a[0], a[1], a[2], idx + 1));
+  }
+}
+
+// Ensure demo restaurants have a sample InstaPay number if still empty (editable from Admin)
+db.prepare("UPDATE restaurants SET instapay_handle = '01000000001' WHERE slug = 'dopabeans' AND (instapay_handle IS NULL OR instapay_handle = '')").run();
+db.prepare("UPDATE restaurants SET instapay_handle = '01000000002' WHERE slug = 'alsham' AND (instapay_handle IS NULL OR instapay_handle = '')").run();
+db.prepare("UPDATE restaurants SET vodafone_cash = '01000000003', accept_vodafone = 1 WHERE slug = 'dopabeans' AND (vodafone_cash IS NULL OR vodafone_cash = '')").run();
 
 module.exports = { db, UPLOADS_DIR, hashPassword, verifyPassword };

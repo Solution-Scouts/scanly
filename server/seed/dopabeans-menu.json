@@ -1,0 +1,2175 @@
+{
+ "source": "https://dopabeans-menu.pages.dev/order",
+ "categories": [
+  {
+   "id": 1,
+   "name": "Hot Drinks"
+  },
+  {
+   "id": 2,
+   "name": "Cold Drinks"
+  },
+  {
+   "id": 5,
+   "name": "Matcha"
+  },
+  {
+   "id": 6,
+   "name": "Bakery & Sandwiches"
+  },
+  {
+   "id": 7,
+   "name": "Frappe"
+  },
+  {
+   "id": 8,
+   "name": "Mojito"
+  },
+  {
+   "id": 9,
+   "name": "Refreshing"
+  },
+  {
+   "id": 10,
+   "name": "Smoothie"
+  },
+  {
+   "id": 3,
+   "name": "Non coffee"
+  },
+  {
+   "id": 11,
+   "name": "V60"
+  },
+  {
+   "id": 12,
+   "name": "Icetea"
+  },
+  {
+   "id": 13,
+   "name": "Softdrink"
+  },
+  {
+   "id": 4,
+   "name": "Desert"
+  },
+  {
+   "id": 14,
+   "name": "additions"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "category_id": 1,
+   "name": "Espresso",
+   "description": "إسبريسو مركز",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056392/dopabeans/products/prod_1.webp",
+   "variants": [
+    {
+     "name": "Single",
+     "price": 50
+    },
+    {
+     "name": "Double",
+     "price": 70
+    }
+   ],
+   "group_ids": [
+    3,
+    5
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 2,
+   "category_id": 1,
+   "name": "Americano",
+   "description": "إسبريسو + مياه ساخنة",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056475/dopabeans/products/prod_2.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 80
+    }
+   ],
+   "group_ids": [
+    3,
+    4,
+    5
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 3,
+   "category_id": 1,
+   "name": "Latte",
+   "description": "إسبريسو مع لبن مبخر",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056487/dopabeans/products/prod_3.webp",
+   "variants": [
+    {
+     "name": "Latte. M",
+     "price": 100
+    },
+    {
+     "name": "Latte. L",
+     "price": 110
+    }
+   ],
+   "group_ids": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 18,
+   "category_id": 1,
+   "name": "Macchiato",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056470/dopabeans/products/prod_18.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 75
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 4,
+   "category_id": 1,
+   "name": "Cappuccino",
+   "description": "إسبريسو مع رغوة لبن",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056493/dopabeans/products/prod_4.webp",
+   "variants": [
+    {
+     "name": "Cappuccino( M)",
+     "price": 100
+    },
+    {
+     "name": "cappuccino (L)",
+     "price": 110
+    }
+   ],
+   "group_ids": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 19,
+   "category_id": 1,
+   "name": "Cortado",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056472/dopabeans/products/prod_19.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 85
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 6,
+   "category_id": 1,
+   "name": "Flat White",
+   "description": "دبل ريستريتو مع لبن ناعم",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056525/dopabeans/products/prod_6.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 100
+    }
+   ],
+   "group_ids": [
+    2,
+    5
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 7,
+   "category_id": 2,
+   "name": "Iced Latte",
+   "description": "إسبريسو + لبن + ثلج",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056527/dopabeans/products/prod_7.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 105
+    }
+   ],
+   "group_ids": [
+    2,
+    3,
+    4
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 8,
+   "category_id": 2,
+   "name": "Iced Americano",
+   "description": "إسبريسو + مياه + ثلج",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056537/dopabeans/products/prod_8.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 95
+    }
+   ],
+   "group_ids": [
+    3,
+    4
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 20,
+   "category_id": 1,
+   "name": "Spanish Latte",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056476/dopabeans/products/prod_20.webp",
+   "variants": [
+    {
+     "name": "Spanish latte(m)",
+     "price": 115
+    },
+    {
+     "name": "Spanish latte(L)",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 9,
+   "category_id": 2,
+   "name": "Iced Spanish Latte",
+   "description": "لبن مكثف + إسبريسو + ثلج",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056548/dopabeans/products/prod_9.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [
+    2,
+    3
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 21,
+   "category_id": 1,
+   "name": "Salted Caramel",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056478/dopabeans/products/prod_21.webp",
+   "variants": [
+    {
+     "name": "Salted caramel (m)",
+     "price": 115
+    },
+    {
+     "name": "salted caramel (L)",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 10,
+   "category_id": 2,
+   "name": "Iced Caramel Macchiato",
+   "description": "فانيليا + لبن + إسبريسو + كراميل",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056393/dopabeans/products/prod_10.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [
+    2,
+    3
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 22,
+   "category_id": 1,
+   "name": "Caramel Macchiato",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056479/dopabeans/products/prod_22.webp",
+   "variants": [
+    {
+     "name": "Caramel macchiato (m)",
+     "price": 110
+    },
+    {
+     "name": "caramel macchiato (L)",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 11,
+   "category_id": 2,
+   "name": "Iced Mocha",
+   "description": "شوكولاتة + إسبريسو + لبن + ثلج",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056405/dopabeans/products/prod_11.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [
+    2,
+    3
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 23,
+   "category_id": 1,
+   "name": "Dark Mocha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056480/dopabeans/products/prod_23.webp",
+   "variants": [
+    {
+     "name": "Dark mocha (L)",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 24,
+   "category_id": 1,
+   "name": "White Mocha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056481/dopabeans/products/prod_24.webp",
+   "variants": [
+    {
+     "name": "white mocha (L )",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 13,
+   "category_id": 1,
+   "name": "Hot Chocolate",
+   "description": "شوكولاتة ساخنة",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056441/dopabeans/products/prod_13.webp",
+   "variants": [
+    {
+     "name": "Hot chocolate   m",
+     "price": 110
+    },
+    {
+     "name": "Hot chocolate.  L",
+     "price": 125
+    }
+   ],
+   "group_ids": [
+    2
+   ],
+   "out_of_stock": false
+  },
+  {
+   "id": 25,
+   "category_id": 1,
+   "name": "Pistachio Latte",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056482/dopabeans/products/prod_25.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 26,
+   "category_id": 11,
+   "name": "V60",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056483/dopabeans/products/prod_26.webp",
+   "variants": [
+    {
+     "name": "V60 Colombia Aponte honey",
+     "price": 180
+    },
+    {
+     "name": "V60 Kenya inoi",
+     "price": 190
+    },
+    {
+     "name": "V60 Ethiopia Yirgacheffe",
+     "price": 175
+    },
+    {
+     "name": "V60 pink",
+     "price": 195
+    },
+    {
+     "name": "V 60 Ethiopia Guji",
+     "price": 150
+    },
+    {
+     "name": "V 60 Colombia Citrus",
+     "price": 170
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 27,
+   "category_id": 2,
+   "name": "Iced Salted Caramel",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056484/dopabeans/products/prod_27.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 28,
+   "category_id": 2,
+   "name": "Iced White Mocha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056485/dopabeans/products/prod_28.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 29,
+   "category_id": 2,
+   "name": "Iced Pistachio Latte",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056486/dopabeans/products/prod_29.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 35,
+   "category_id": 9,
+   "name": "Cloud Colada",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056488/dopabeans/products/prod_35.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 36,
+   "category_id": 9,
+   "name": "Dopa Story",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056489/dopabeans/products/prod_36.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 37,
+   "category_id": 5,
+   "name": "Hot Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056490/dopabeans/products/prod_37.webp",
+   "variants": [
+    {
+     "name": "Hot  matche m",
+     "price": 95
+    },
+    {
+     "name": "Hot matcha  L",
+     "price": 105
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 38,
+   "category_id": 5,
+   "name": "Iced Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056491/dopabeans/products/prod_38.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 39,
+   "category_id": 5,
+   "name": "Iced Spanish Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056492/dopabeans/products/prod_39.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 40,
+   "category_id": 5,
+   "name": "Iced Salted Caramel Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056494/dopabeans/products/prod_40.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 41,
+   "category_id": 5,
+   "name": "Iced Strawberry Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056495/dopabeans/products/prod_41.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 42,
+   "category_id": 5,
+   "name": "Iced Mango Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056496/dopabeans/products/prod_42.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 43,
+   "category_id": 5,
+   "name": "Iced White Matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056497/dopabeans/products/prod_43.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 135
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 44,
+   "category_id": 5,
+   "name": "Matcha blened",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056498/dopabeans/products/prod_44.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 45,
+   "category_id": 6,
+   "name": "Turkey chess Sandwich",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056504/dopabeans/products/prod_45.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 46,
+   "category_id": 6,
+   "name": "Mixed Cheese Sandwich",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056505/dopabeans/products/prod_46.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 47,
+   "category_id": 6,
+   "name": "Bagel",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056506/dopabeans/products/prod_47.webp",
+   "variants": [
+    {
+     "name": "Cheese / جبنة",
+     "price": 140
+    },
+    {
+     "name": "Grilled Cheese / جبنة جريل",
+     "price": 140
+    },
+    {
+     "name": "Turkish Cheese / جبنة رومي",
+     "price": 140
+    },
+    {
+     "name": "Mixed Cheese / ميكس جبن",
+     "price": 125
+    },
+    {
+     "name": "Smoked Turkey / تركي مدخن",
+     "price": 130
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 50,
+   "category_id": 6,
+   "name": "Croissant",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056507/dopabeans/products/prod_50.webp",
+   "variants": [
+    {
+     "name": "Plain / سادة",
+     "price": 75
+    },
+    {
+     "name": "Cheese / جبنة",
+     "price": 95
+    },
+    {
+     "name": "Mixed Cheese / ميكس جبن",
+     "price": 120
+    },
+    {
+     "name": "Smoked Turkey / تركي مدخن",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 51,
+   "category_id": 1,
+   "name": "Turkish coffee",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056508/dopabeans/products/prod_51.webp",
+   "variants": [
+    {
+     "name": "Turkish coffee S",
+     "price": 50
+    },
+    {
+     "name": "Turkish coffee D",
+     "price": 60
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 52,
+   "category_id": 1,
+   "name": "French coffee",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056510/dopabeans/products/prod_52.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 75
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 53,
+   "category_id": 1,
+   "name": "Hazelnut coffee",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056511/dopabeans/products/prod_53.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 75
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 54,
+   "category_id": 3,
+   "name": "Classic tea",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056512/dopabeans/products/prod_54.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 45
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 55,
+   "category_id": 3,
+   "name": "Green tea",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056513/dopabeans/products/prod_55.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 45
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 56,
+   "category_id": 3,
+   "name": "Flavour  tea",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056514/dopabeans/products/prod_56.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 40
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 57,
+   "category_id": 3,
+   "name": "Milk tea",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056516/dopabeans/products/prod_57.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 65
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 58,
+   "category_id": 3,
+   "name": "Herbs",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056517/dopabeans/products/prod_58.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 40
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 59,
+   "category_id": 8,
+   "name": "Mojito",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056522/dopabeans/products/prod_59.webp",
+   "variants": [
+    {
+     "name": "Classic / كلاسيك",
+     "price": 105
+    },
+    {
+     "name": "Blueberry / بلوبيري",
+     "price": 125
+    },
+    {
+     "name": "Strawberry / فراولة",
+     "price": 125
+    },
+    {
+     "name": "Passion Fruit / باشون فروت",
+     "price": 125
+    },
+    {
+     "name": "Peach / خوخ",
+     "price": 125
+    },
+    {
+     "name": "Mix Berry / ميكس بيري",
+     "price": 125
+    },
+    {
+     "name": "Raspberry / توت أحمر",
+     "price": 125
+    },
+    {
+     "name": "Kiwi / كيوي",
+     "price": 125
+    },
+    {
+     "name": "Cherry / كرز",
+     "price": 125
+    },
+    {
+     "name": "Pina Colada / بينا كولادا",
+     "price": 125
+    },
+    {
+     "name": "Blue Coconut / بلو كوكونت",
+     "price": 125
+    },
+    {
+     "name": "Passion Peach / باشون خوخ",
+     "price": 135
+    },
+    {
+     "name": "Red Bull Mojito / موهيتو ريد بول",
+     "price": 140
+    },
+    {
+     "name": "Pink Red Bull / بينك ريد بول",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 73,
+   "category_id": 9,
+   "name": "Pink lemonade",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056528/dopabeans/products/prod_73.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 74,
+   "category_id": 9,
+   "name": "Ice pina colada",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056529/dopabeans/products/prod_74.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 135
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 75,
+   "category_id": 9,
+   "name": "Pina colada passion",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056530/dopabeans/products/prod_75.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 76,
+   "category_id": 9,
+   "name": "Pinacolada blened",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056531/dopabeans/products/prod_76.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 145
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 77,
+   "category_id": 9,
+   "name": "Doba bon",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056532/dopabeans/products/prod_77.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 78,
+   "category_id": 2,
+   "name": "Dirty Espresso",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056532/dopabeans/products/prod_78.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 79,
+   "category_id": 1,
+   "name": "Hot chocolate.  marshmallow",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056535/dopabeans/products/prod_79.webp",
+   "variants": [
+    {
+     "name": "Hot chocolate marshmallows  m",
+     "price": 125
+    },
+    {
+     "name": "Hot chocolate Marr. L",
+     "price": 135
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 80,
+   "category_id": 1,
+   "name": "Hot cider",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056538/dopabeans/products/prod_80.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 90
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 81,
+   "category_id": 5,
+   "name": "Hot matcha spanish",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056539/dopabeans/products/prod_81.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 82,
+   "category_id": 5,
+   "name": "Hot white chochlate. matcha",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056540/dopabeans/products/prod_82.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 83,
+   "category_id": 5,
+   "name": "Matcha Spanish. Blend",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056541/dopabeans/products/prod_83.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 145
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 84,
+   "category_id": 5,
+   "name": "Matcha salted caramel blend",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056542/dopabeans/products/prod_84.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 145
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 85,
+   "category_id": 5,
+   "name": "Matcha white chocolate  blend",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056543/dopabeans/products/prod_85.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 145
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 86,
+   "category_id": 5,
+   "name": "Matcha strawberry blend",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056544/dopabeans/products/prod_86.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 145
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 87,
+   "category_id": 10,
+   "name": "Smoothie",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056545/dopabeans/products/prod_87.webp",
+   "variants": [
+    {
+     "name": "Mango / مانجو",
+     "price": 100
+    },
+    {
+     "name": "Strawberry / فراولة",
+     "price": 100
+    },
+    {
+     "name": "Mix Berry / ميكس بيري",
+     "price": 100
+    },
+    {
+     "name": "Watermelon / بطيخ",
+     "price": 100
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 90,
+   "category_id": 3,
+   "name": "Blended",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056551/dopabeans/products/prod_90.webp",
+   "variants": [
+    {
+     "name": "Vanilla / فانيليا",
+     "price": 130
+    },
+    {
+     "name": "Chocolate / شوكولاتة",
+     "price": 130
+    },
+    {
+     "name": "Caramel / كراميل",
+     "price": 130
+    },
+    {
+     "name": "Salted Caramel / سولتد كراميل",
+     "price": 140
+    },
+    {
+     "name": "Pistachio / بستاشيو",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 96,
+   "category_id": 12,
+   "name": "Ice Tea",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056552/dopabeans/products/prod_96.webp",
+   "variants": [
+    {
+     "name": "Peach / خوخ",
+     "price": 110
+    },
+    {
+     "name": "Blueberry / بلوبيري",
+     "price": 110
+    },
+    {
+     "name": "Strawberry / فراولة",
+     "price": 110
+    },
+    {
+     "name": "Passion Fruit / باشون فروت",
+     "price": 110
+    },
+    {
+     "name": "Mix Berry / ميكس بيري",
+     "price": 110
+    },
+    {
+     "name": "Passion Peach / باشون خوخ",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 101,
+   "category_id": 7,
+   "name": "Frappe",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056394/dopabeans/products/prod_101.webp",
+   "variants": [
+    {
+     "name": "Caramel / كراميل",
+     "price": 135
+    },
+    {
+     "name": "Salted Vanilla / فانيليا مملحة",
+     "price": 140
+    },
+    {
+     "name": "Mocha / موكا",
+     "price": 145
+    },
+    {
+     "name": "White Mocha / وايت موكا",
+     "price": 145
+    },
+    {
+     "name": "Spanish Latte / سبانش لاتيه",
+     "price": 145
+    },
+    {
+     "name": "Salted Caramel / سولتد كراميل",
+     "price": 145
+    },
+    {
+     "name": "Pistachio / بستاشيو",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 102,
+   "category_id": 13,
+   "name": "Water",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056395/dopabeans/products/prod_102.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 15
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 104,
+   "category_id": 4,
+   "name": "Honey cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056395/dopabeans/products/prod_104.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 107,
+   "category_id": 4,
+   "name": "Chocolate Fudge",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056397/dopabeans/products/prod_107.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 108,
+   "category_id": 4,
+   "name": "Brownies",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056399/dopabeans/products/prod_108.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 110,
+   "category_id": 13,
+   "name": "V cola",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056406/dopabeans/products/prod_110.webp",
+   "variants": [
+    {
+     "name": "Regular / عادي",
+     "price": 30
+    },
+    {
+     "name": "Diet / دايت",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 111,
+   "category_id": 13,
+   "name": "V seven",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056408/dopabeans/products/prod_111.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 60
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 113,
+   "category_id": 13,
+   "name": "Redbull",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056414/dopabeans/products/prod_113.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 100
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 114,
+   "category_id": 14,
+   "name": "Cream",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056417/dopabeans/products/prod_114.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 20
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 115,
+   "category_id": 14,
+   "name": "Cold foam",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056418/dopabeans/products/prod_115.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 116,
+   "category_id": 14,
+   "name": "Flavories",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056421/dopabeans/products/prod_116.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 25
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 117,
+   "category_id": 14,
+   "name": "Topping",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056422/dopabeans/products/prod_117.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 118,
+   "category_id": 3,
+   "name": "Karak",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056424/dopabeans/products/prod_118.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 80
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 119,
+   "category_id": 4,
+   "name": "wafile",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056425/dopabeans/products/prod_119.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 85
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 120,
+   "category_id": 4,
+   "name": "Pancake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056426/dopabeans/products/prod_120.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 80
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 121,
+   "category_id": 14,
+   "name": "Nutella",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056428/dopabeans/products/prod_121.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 122,
+   "category_id": 14,
+   "name": "Lotus",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056429/dopabeans/products/prod_122.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 123,
+   "category_id": 14,
+   "name": "Pistachio",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056430/dopabeans/products/prod_123.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 40
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 124,
+   "category_id": 14,
+   "name": "Kinder",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056432/dopabeans/products/prod_124.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 125,
+   "category_id": 14,
+   "name": "Chocolate",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056433/dopabeans/products/prod_125.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 20
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 126,
+   "category_id": 14,
+   "name": "Caramel Sauce",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056435/dopabeans/products/prod_126.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 127,
+   "category_id": 14,
+   "name": "EXtra Espresso",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056436/dopabeans/products/prod_127.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 35
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 128,
+   "category_id": 14,
+   "name": "Milk",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056437/dopabeans/products/prod_128.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 25
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 129,
+   "category_id": 14,
+   "name": "Sandwich sauce",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056438/dopabeans/products/prod_129.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 35
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 130,
+   "category_id": 9,
+   "name": "Mango juice",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056442/dopabeans/products/prod_130.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 90
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 131,
+   "category_id": 9,
+   "name": "Strawberry Juice",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056443/dopabeans/products/prod_131.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 90
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 132,
+   "category_id": 9,
+   "name": "Watermelon Juice",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056444/dopabeans/products/prod_132.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 90
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 134,
+   "category_id": 14,
+   "name": "Almond Milk",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056445/dopabeans/products/prod_134.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 135,
+   "category_id": 14,
+   "name": "Oat Milk",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056446/dopabeans/products/prod_135.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 136,
+   "category_id": 14,
+   "name": "Coconut Milk",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056448/dopabeans/products/prod_136.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 30
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 137,
+   "category_id": 14,
+   "name": "Mixed sauce",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056449/dopabeans/products/prod_137.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 40
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 138,
+   "category_id": 2,
+   "name": "ice salted vanilla",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056450/dopabeans/products/prod_138.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 140,
+   "category_id": 4,
+   "name": "Black forest",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056451/dopabeans/products/prod_140.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 141,
+   "category_id": 4,
+   "name": "Snickers",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056452/dopabeans/products/prod_141.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 142,
+   "category_id": 4,
+   "name": "Red velvet cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056453/dopabeans/products/prod_142.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 143,
+   "category_id": 4,
+   "name": "Molten cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056454/dopabeans/products/prod_143.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 144,
+   "category_id": 4,
+   "name": "Chocolate truffle",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056454/dopabeans/products/prod_144.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 120
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 145,
+   "category_id": 4,
+   "name": "Tiramisu",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056456/dopabeans/products/prod_145.webp",
+   "variants": [
+    {
+     "name": "Classic / كلاسيك",
+     "price": 120
+    },
+    {
+     "name": "Diet / دايت",
+     "price": 135
+    },
+    {
+     "name": "Blueberry / بلوبيري",
+     "price": 150
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 149,
+   "category_id": 4,
+   "name": "Cheesecake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056456/dopabeans/products/prod_149.webp",
+   "variants": [
+    {
+     "name": "Classic / كلاسيك",
+     "price": 85
+    },
+    {
+     "name": "Blueberry / بلوبيري",
+     "price": 140
+    },
+    {
+     "name": "Lotus / لوتس",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 150,
+   "category_id": 6,
+   "name": "Chichen griled",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056457/dopabeans/products/prod_150.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 160
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 154,
+   "category_id": 4,
+   "name": "Muffin",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056458/dopabeans/products/prod_154.webp",
+   "variants": [
+    {
+     "name": "Chocolate / شوكولاتة",
+     "price": 70
+    },
+    {
+     "name": "Blueberry / بلوبيري",
+     "price": 90
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 155,
+   "category_id": 4,
+   "name": "mango passion cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056459/dopabeans/products/prod_155.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 156,
+   "category_id": 4,
+   "name": "Chocolate caramel cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056461/dopabeans/products/prod_156.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 157,
+   "category_id": 4,
+   "name": "San Sebastian",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056462/dopabeans/products/prod_157.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 130
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 158,
+   "category_id": 4,
+   "name": "Matelda cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056463/dopabeans/products/prod_158.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 159,
+   "category_id": 4,
+   "name": "galaxy cake",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056464/dopabeans/products/prod_159.webp",
+   "variants": [
+    {
+     "name": "عادي",
+     "price": 140
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 160,
+   "category_id": 1,
+   "name": "slated vanilla",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056465/dopabeans/products/prod_160.webp",
+   "variants": [
+    {
+     "name": "Salted vanilla m",
+     "price": 115
+    },
+    {
+     "name": "Salted vanila L",
+     "price": 125
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 161,
+   "category_id": 4,
+   "name": "Cookies",
+   "description": "",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056467/dopabeans/products/prod_161.webp",
+   "variants": [
+    {
+     "name": "Chocolate Chip / شوكليت شيبس",
+     "price": 65
+    },
+    {
+     "name": "Double Chocolate / دبل شوكليت",
+     "price": 65
+    },
+    {
+     "name": "Crinkle / كرينكل",
+     "price": 85
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  },
+  {
+   "id": 163,
+   "category_id": 4,
+   "name": "Cinnamon Roll",
+   "description": "سينابون رول طازج مع تشكيلة من الصوصات الفاخرة",
+   "image": "https://res.cloudinary.com/pkgbfwb8/image/upload/v1796056469/dopabeans/products/prod_163.webp",
+   "variants": [
+    {
+     "name": "Classic / كلاسيك",
+     "price": 115
+    },
+    {
+     "name": "Nutella / نوتيلا",
+     "price": 135
+    },
+    {
+     "name": "Lotus / لوتس",
+     "price": 135
+    },
+    {
+     "name": "Pistachio / بستاشيو",
+     "price": 135
+    },
+    {
+     "name": "Kinder / كيندر",
+     "price": 135
+    },
+    {
+     "name": "Caramel / كراميل",
+     "price": 135
+    }
+   ],
+   "group_ids": [],
+   "out_of_stock": false
+  }
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "name": "الحرارة Hot / Iced",
+   "required": 1,
+   "multi": 0,
+   "modifiers": [
+    {
+     "id": 1,
+     "group_id": 1,
+     "name": "Hot",
+     "price": 0,
+     "is_default": 1
+    },
+    {
+     "id": 2,
+     "group_id": 1,
+     "name": "Iced",
+     "price": 0,
+     "is_default": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "نوع اللبن Milk",
+   "required": 0,
+   "multi": 0,
+   "modifiers": [
+    {
+     "id": 3,
+     "group_id": 2,
+     "name": "Full Cream",
+     "price": 0,
+     "is_default": 1
+    },
+    {
+     "id": 4,
+     "group_id": 2,
+     "name": "Oat Milk",
+     "price": 25,
+     "is_default": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "إضافات Extra",
+   "required": 0,
+   "multi": 1,
+   "modifiers": [
+    {
+     "id": 5,
+     "group_id": 3,
+     "name": "Extra Shot",
+     "price": 20,
+     "is_default": 0
+    },
+    {
+     "id": 6,
+     "group_id": 3,
+     "name": "Extra Milk",
+     "price": 10,
+     "is_default": 0
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "سيرب Syrup",
+   "required": 0,
+   "multi": 1,
+   "modifiers": [
+    {
+     "id": 7,
+     "group_id": 4,
+     "name": "Vanilla",
+     "price": 15,
+     "is_default": 0
+    },
+    {
+     "id": 8,
+     "group_id": 4,
+     "name": "Caramel",
+     "price": 15,
+     "is_default": 0
+    },
+    {
+     "id": 9,
+     "group_id": 4,
+     "name": "Hazelnut",
+     "price": 15,
+     "is_default": 0
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "السكر Sugar",
+   "required": 0,
+   "multi": 0,
+   "modifiers": [
+    {
+     "id": 10,
+     "group_id": 5,
+     "name": "No Sugar",
+     "price": 0,
+     "is_default": 0
+    },
+    {
+     "id": 11,
+     "group_id": 5,
+     "name": "Less Sugar",
+     "price": 0,
+     "is_default": 0
+    },
+    {
+     "id": 12,
+     "group_id": 5,
+     "name": "Normal",
+     "price": 0,
+     "is_default": 1
+    }
+   ]
+  }
+ ]
+}

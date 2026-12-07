@@ -131,7 +131,55 @@ async function run() {
     });
     assert.strictEqual(res.status, 403);
 
-    console.log('All 9 Scanly integration tests passed!');
+    // 10. Checkout settings: order types, Vodafone Cash, InstaPay link (with URL validation)
+    res = await fetch(`${base}/api/admin/restaurant/${restId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({
+        accept_dine_in: false,
+        vodafone_cash: '010 1234 5678',
+        accept_vodafone: true,
+        instapay_link: 'https://ipn.eg/S/testcafe/instapay/abc',
+      }),
+    });
+    assert.strictEqual(res.status, 200);
+    res = await fetch(`${base}/api/menu/testcafe`);
+    const checkoutRest = (await res.json()).restaurant;
+    assert.strictEqual(checkoutRest.accept_dine_in, 0);
+    assert.strictEqual(checkoutRest.accept_pickup, 1);
+    assert.strictEqual(checkoutRest.accept_takeaway, 1);
+    assert.strictEqual(checkoutRest.vodafone_cash, '01012345678');
+    assert.strictEqual(checkoutRest.accept_vodafone, 1);
+    assert.strictEqual(checkoutRest.instapay_link, 'https://ipn.eg/S/testcafe/instapay/abc');
+
+    res = await fetch(`${base}/api/admin/restaurant/${restId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ownerToken}` },
+      body: JSON.stringify({ instapay_link: 'javascript:alert(1)' }),
+    });
+    assert.strictEqual(res.status, 400, 'Non-https InstaPay link must be rejected');
+
+    // 11. Dopa Beans menu importer: maps POS snapshot to Scanly shape
+    const { mapDopaMenu, splitVariantLabel } = require('../server/importers/dopa');
+    assert.deepStrictEqual(splitVariantLabel('Cheese / جبنة', 'Bagel'), { en: 'Cheese', ar: 'جبنة' });
+    assert.deepStrictEqual(splitVariantLabel('عادي', 'Americano'), { en: 'Regular', ar: 'عادي' });
+    assert.deepStrictEqual(splitVariantLabel('Latte. M', 'Latte'), { en: 'Medium', ar: 'وسط' });
+    assert.deepStrictEqual(splitVariantLabel('cappuccino (L)', 'Cappuccino'), { en: 'Large', ar: 'كبير' });
+    assert.deepStrictEqual(splitVariantLabel('Turkish coffee D', 'Turkish coffee'), { en: 'Double', ar: 'دبل' });
+    assert.deepStrictEqual(splitVariantLabel('V60 Kenya inoi', 'V60'), { en: 'V60 Kenya inoi', ar: 'V60 Kenya inoi' });
+    const mapped = mapDopaMenu({
+      categories: [{ id: 1, name: 'Hot Drinks' }],
+      products: [{ id: 3, category_id: 1, name: 'Latte', description: 'إسبريسو مع لبن', image: 'https://x/l.webp',
+        variants: [{ name: 'Latte. M', price: 100 }], group_ids: [2], out_of_stock: true }],
+      groups: [{ id: 2, modifiers: [{ name: 'Full Cream', price: 0 }, { name: 'Oat Milk', price: 25 }] }],
+    });
+    assert.strictEqual(mapped.length, 1);
+    assert.strictEqual(mapped[0].name_ar, 'المشروبات الساخنة');
+    const latte = mapped[0].products[0];
+    assert.strictEqual(latte.is_available, 0);
+    assert.deepStrictEqual(latte.addons, [{ label_ar: 'لبن شوفان', label_en: 'Oat Milk', price: 25 }]);
+
+    console.log('All 11 Scanly integration tests passed!');
   } finally {
     server.close();
     for (const f of [tmpDb, `${tmpDb}-wal`, `${tmpDb}-shm`]) {

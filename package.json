@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node --no-warnings server/server.js",
     "reset": "node -e \"for (const f of ['data/scanly.db','data/scanly.db-wal','data/scanly.db-shm']) try { require('fs').unlinkSync(f) } catch {}\" && echo Database reset",
-    "test": "node --no-warnings tests/run.js"
+    "test": "node --no-warnings tests/run.js",
+    "import:dopa": "node --no-warnings scripts/import-dopa-menu.js"
   },
   "engines": {
     "node": ">=22.5"
