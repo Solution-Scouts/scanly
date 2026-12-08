@@ -224,6 +224,22 @@ async function run() {
     res = await fetch(`${base}/api/admin/orders?restaurant_id=1`, { headers: { Authorization: `Bearer ${ownerToken}` } });
     assert.strictEqual(res.status, 403);
 
+    // 14b. Customer cancels: only while still "new"; idempotent-safe; unknown code 404
+    const cancelOrder = code => fetch(`${base}/api/public/orders/track/${code}/cancel`, { method: 'POST' });
+    res = await cancelOrder(order.code);
+    assert.strictEqual(res.status, 409, 'cannot cancel once the store moved it past "new"');
+    res = await postOrder(orderBody);
+    const { order: fresh } = await res.json();
+    res = await cancelOrder(fresh.code);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual((await res.json()).order.status, 'cancelled');
+    res = await fetch(`${base}/api/public/orders/track/${fresh.code}`);
+    assert.strictEqual((await res.json()).order.status, 'cancelled');
+    res = await cancelOrder(fresh.code);
+    assert.strictEqual(res.status, 409, 'already cancelled');
+    res = await cancelOrder('ZZZZZZZZ');
+    assert.strictEqual(res.status, 404);
+
     console.log('All 14 Scanly integration tests passed!');
   } finally {
     server.close();

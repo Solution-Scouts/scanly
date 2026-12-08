@@ -4,6 +4,7 @@
   const POLL_MS = 8000;
   const STEPS = ['new', 'preparing', 'ready', 'completed'];
   const DONE = ['completed', 'cancelled'];
+  const CANCELLABLE = 'new';
   const I18N = {
     ar: {
       trackTitle: 'متابعة طلبك', orderNo: 'رقم الطلب',
@@ -11,6 +12,7 @@
       hint_new: 'المحل هيأكد طلبك حالاً', hint_preparing: 'بنجهز طلبك دلوقتي', hint_ready: 'طلبك جاهز، اتفضل استلمه 🎉',
       hint_completed: 'بالهنا والشفا!', hint_cancelled: 'تواصل مع المحل على الواتساب للتفاصيل',
       total: 'الإجمالي', close: 'رجوع للمنيو', loadErr: 'تعذر تحميل حالة الطلب', live: 'بيتحدّث تلقائياً',
+      cancel: 'إلغاء الطلب', confirmCancel: 'متأكد إنك عاوز تلغي الطلب؟', cancelErr: 'معلش، المحل بدأ يحضّر طلبك ومينفعش يتلغى دلوقتي',
     },
     en: {
       trackTitle: 'Track your order', orderNo: 'Order',
@@ -18,6 +20,7 @@
       hint_new: 'The store will confirm shortly', hint_preparing: 'Your order is being prepared', hint_ready: 'Your order is ready 🎉',
       hint_completed: 'Enjoy!', hint_cancelled: 'Contact the store on WhatsApp for details',
       total: 'Total', close: 'Back to menu', loadErr: 'Could not load order status', live: 'Updates automatically',
+      cancel: 'Cancel order', confirmCancel: 'Cancel this order?', cancelErr: 'The store already started your order, it can no longer be cancelled',
     },
   };
 
@@ -99,6 +102,7 @@
         <div class="rc-total"><span>${t('total')}</span><b>${order.total} ${ctx.cur()}</b></div>
       </div>
       ${DONE.includes(order.status) ? '' : `<div class="trk-live"><span class="trk-pulse"></span>${t('live')}</div>`}
+      ${order.status === CANCELLABLE ? `<button class="ghost-btn danger" id="trk-cancel">${t('cancel')}</button>` : ''}
       <button class="ghost-btn" id="trk-back">${t('close')}</button>`;
   }
 
@@ -123,6 +127,8 @@
         sheet.innerHTML = trackingHtml(order, ctx);
         document.getElementById('trk-close').onclick = close;
         document.getElementById('trk-back').onclick = close;
+        const cancelBtn = document.getElementById('trk-cancel');
+        if (cancelBtn) cancelBtn.onclick = () => cancel(cancelBtn);
         if (DONE.includes(order.status)) {
           stop();
           ScanlyStore.setActiveOrder(slug, null);
@@ -134,6 +140,18 @@
         ctx.toast(t('loadErr'));
         stop();
       }
+    }
+
+    async function cancel(btn) {
+      if (!confirm(t('confirmCancel'))) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/public/orders/track/${encodeURIComponent(code)}/cancel`, { method: 'POST' });
+        if (!res.ok) ctx.toast(t(res.status === 409 ? 'cancelErr' : 'loadErr'));
+      } catch {
+        ctx.toast(t('loadErr'));
+      }
+      refresh();
     }
 
     modal.classList.add('open');

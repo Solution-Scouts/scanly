@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const { db } = require('./db');
 
 const STATUSES = ['new', 'preparing', 'ready', 'completed', 'cancelled'];
+const CUSTOMER_CANCELLABLE = 'new';
 const ORDER_TYPES = { pickup: 'accept_pickup', takeaway: 'accept_takeaway', dine_in: 'accept_dine_in' };
 const PAY_METHODS = ['cash', 'instapay', 'vodafone', ''];
 const TIME_ZONE = 'Africa/Cairo';
@@ -156,6 +157,21 @@ async function handlePublicOrderRoutes(req, res, url, h) {
     if (!row) return h.sendError(res, 404, 'Order not found'), true;
     const rest = db.prepare('SELECT slug, name_ar, name_en FROM restaurants WHERE id = ?').get(row.restaurant_id);
     return h.sendJson(res, 200, { order: publicOrder(row, rest) }), true;
+  }
+
+  // The secret 8-char tracking code is the customer's proof of ownership.
+  const cancelMatch = pathname.match(/^\/api\/public\/orders\/track\/([A-Z0-9]{8})\/cancel$/);
+  if (cancelMatch && req.method === 'POST') {
+    const row = db.prepare('SELECT * FROM orders WHERE code = ?').get(cancelMatch[1]);
+    if (!row) return h.sendError(res, 404, 'Order not found'), true;
+    // Conditional update avoids racing the store moving the order to "preparing".
+    const { changes } = db.prepare(`
+      UPDATE orders SET status = 'cancelled', updated_at = datetime('now') WHERE id = ? AND status = ?
+    `).run(row.id, CUSTOMER_CANCELLABLE);
+    if (!changes) return h.sendError(res, 409, 'Order can no longer be cancelled'), true;
+    const updated = db.prepare('SELECT * FROM orders WHERE id = ?').get(row.id);
+    const rest = db.prepare('SELECT slug, name_ar, name_en FROM restaurants WHERE id = ?').get(row.restaurant_id);
+    return h.sendJson(res, 200, { order: publicOrder(updated, rest) }), true;
   }
 
   const placeMatch = pathname.match(/^\/api\/public\/orders\/([a-zA-Z0-9_-]+)$/);
