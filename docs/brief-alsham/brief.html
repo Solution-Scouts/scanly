@@ -1,0 +1,472 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Scanly × مشويات الشام — بريف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #13241A; --canvas: #F1EFEA; --line: #E0DCD3; --muted: #6E7568;
+    --sham: #14532D; --sham-deep: #0E3A20; --ember: #EA580C; --ember-soft: #FCE3D3;
+    --signal: #F7C21B; --coffee: #3D1C12; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .slide {
+    width: 1600px; height: 900px; position: relative; overflow: hidden;
+    background: var(--canvas); padding: 72px 88px; display: flex; flex-direction: column; margin: 0 auto 24px;
+  }
+  body.single .slide { display: none; margin: 0; }
+  body.single .slide.on { display: flex; }
+  .dark { background: var(--sham-deep); color: #fff; }
+  .foot {
+    position: absolute; bottom: 36px; inset-inline: 88px; display: flex; justify-content: space-between;
+    font-size: 15px; color: var(--muted); font-weight: 500;
+  }
+  .dark .foot { color: rgba(255,255,255,.45); }
+  .foot .brandlet { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .foot .brandlet svg { width: 20px; height: 20px; }
+  h2 { font-size: 52px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .sub { font-size: 22px; color: var(--muted); margin-top: 10px; font-weight: 500; }
+  .dark .sub { color: rgba(255,255,255,.62); }
+
+  .phone {
+    width: 270px; border-radius: 38px; background: #0C1A12; padding: 10px; flex-shrink: 0;
+    box-shadow: 0 40px 80px -30px rgba(14,58,32,.6), 0 0 0 1px rgba(0,0,0,.08);
+  }
+  .phone img { display: block; width: 100%; border-radius: 29px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+  .browser { border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 40px 90px -36px rgba(14,58,32,.5), 0 0 0 1px rgba(19,36,26,.08); }
+  .browser .bar { height: 30px; background: #E7E4DD; display: flex; align-items: center; gap: 7px; padding-inline: 14px; direction: ltr; }
+  .browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #CBC6BC; }
+  .browser img { display: block; width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+  .cap { text-align: center; margin-top: 18px; font-size: 19px; font-weight: 600; }
+  .cap small { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); font-size: 18px; font-weight: 600;
+  }
+  .dark .chip { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #fff; }
+
+  /* 1 cover */
+  .cover { flex-direction: row; align-items: center; gap: 40px; padding-inline-end: 40px; }
+  .cover-text { flex: 1; }
+  .cover-logo { display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 700; }
+  .cover-logo svg { width: 46px; height: 46px; }
+  .cover-logo .x { color: rgba(255,255,255,.4); font-weight: 500; }
+  .cover h1 { font-size: 88px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin-top: 46px; }
+  .cover h1 span { display: block; color: #FDBA74; font-size: 60px; margin-top: 14px; }
+  .cover .lead { font-size: 25px; color: rgba(255,255,255,.72); margin-top: 28px; max-width: 640px; line-height: 1.6; }
+  .cover .chips { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+  .cover-art { position: relative; width: 700px; height: 760px; flex-shrink: 0; }
+  .cover-art .ember {
+    position: absolute; width: 560px; height: 560px; border-radius: 50%; top: 100px; right: 70px;
+    background: radial-gradient(circle, rgba(234,88,12,.5), rgba(234,88,12,0) 66%);
+  }
+  .cover-art .phone { position: absolute; width: 300px; }
+  .cover-art .p1 { top: 40px; right: 330px; transform: rotate(-5deg); }
+  .cover-art .p2 { top: 110px; right: 40px; transform: rotate(4deg); }
+
+  /* 2 flow */
+  .flow { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 90px; position: relative; }
+  .flow::before {
+    content: ''; position: absolute; top: 74px; inset-inline: 90px; height: 4px;
+    background: repeating-linear-gradient(to left, var(--line) 0 14px, transparent 14px 24px);
+  }
+  .step { width: 240px; text-align: center; position: relative; }
+  .step .orb {
+    width: 150px; height: 150px; border-radius: 40px; margin: 0 auto; display: grid; place-items: center;
+    background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -28px rgba(14,58,32,.35);
+  }
+  .step .num {
+    position: absolute; top: -12px; right: 38px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--sham); color: #fff; font-weight: 700; font-size: 18px; display: grid; place-items: center; z-index: 1;
+  }
+  .step b { display: block; font-size: 24px; margin-top: 26px; }
+  .step span { display: block; font-size: 17px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .step.hl .orb { background: var(--ember); border-color: var(--ember); }
+  .step.hl .orb svg { color: #fff; stroke: #fff; }
+  .nots { display: flex; gap: 14px; justify-content: center; margin-top: 90px; }
+  .no { background: #fff; border: 1px dashed #CFC8BA; border-radius: 16px; padding: 16px 26px; font-size: 20px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
+  .no em { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: #DCEFE2; color: var(--sham); display: grid; place-items: center; font-size: 17px; }
+
+  /* 3 phones row */
+  .row-phones { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 46px; }
+  .row-phones .phone { width: 300px; }
+  .row-phones .phone img { aspect-ratio: 390 / 700; }
+
+  /* 4 tracking */
+  .split { display: flex; gap: 80px; align-items: center; flex: 1; }
+  .split .phone { width: 330px; }
+  .split .phone img { aspect-ratio: 390 / 820; }
+  .pipeline { display: flex; flex-direction: column; margin-top: 40px; }
+  .pipe { display: flex; align-items: center; gap: 22px; position: relative; padding-bottom: 34px; }
+  .pipe:not(:last-child)::after { content: ''; position: absolute; right: 31px; top: 64px; bottom: 0; width: 3px; background: var(--line); }
+  .pipe .dot { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; flex-shrink: 0; }
+  .pipe b { font-size: 26px; }
+  .pipe span { display: block; color: var(--muted); font-size: 18px; margin-top: 2px; }
+  .pills { display: flex; gap: 14px; margin-top: 10px; }
+  .fpill { display: inline-flex; align-items: center; gap: 10px; background: var(--sham); color: #fff; padding: 14px 24px; border-radius: 999px; font-size: 19px; font-weight: 600; box-shadow: 0 18px 36px -18px rgba(14,58,32,.7); }
+  .fpill.light { background: #fff; color: var(--sham); border: 1px solid var(--line); }
+  .fpill .pulse { width: 12px; height: 12px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 6px rgba(74,222,128,.25); }
+
+  /* 5 one real order */
+  .order { display: grid; grid-template-columns: 1fr 520px; gap: 60px; margin-block: auto; padding-bottom: 40px; align-items: center; }
+  .stack { display: flex; height: 120px; border-radius: 22px; overflow: hidden; margin-top: 8px; }
+  .stack div { display: flex; flex-direction: column; justify-content: center; padding-inline: 24px; color: #fff; }
+  .stack b { font-size: 34px; line-height: 1; }
+  .stack span { font-size: 16px; opacity: .85; margin-top: 6px; }
+  .legend { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+  .lg { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 600; }
+  .lg i { width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; }
+  .lg small { color: var(--muted); font-weight: 500; font-size: 18px; }
+  .lg b { margin-inline-start: auto; }
+  .ticket { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 30px 34px; }
+  .ticket .big { font-size: 96px; font-weight: 700; color: var(--sham); line-height: 1; letter-spacing: -.03em; }
+  .ticket .big small { font-size: 32px; color: var(--muted); font-weight: 600; margin-inline-start: 10px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .meta div { background: var(--canvas); border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 600; }
+  .meta small { display: block; font-size: 14px; color: var(--muted); font-weight: 500; }
+
+  /* 6 options */
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; }
+  .opt-card { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 30px 36px; }
+  .opt-card h3 { font-size: 26px; font-weight: 700; }
+  .opt { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 18px; margin-top: 14px; font-size: 22px; font-weight: 600; }
+  .opt .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--ember-soft); display: grid; place-items: center; flex-shrink: 0; }
+  .opt .tog { margin-inline-start: auto; width: 56px; height: 32px; border-radius: 99px; background: var(--sham); position: relative; flex-shrink: 0; }
+  .opt .tog::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .opt .tog.off { background: #CBC6BC; }
+  .opt .tog.off::after { left: auto; right: 4px; }
+  .opt.is-off { opacity: .55; }
+  .opt .tag { font-size: 15px; color: var(--muted); font-weight: 500; display: block; }
+
+  /* 7 admin */
+  .admin-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 30px; margin-top: 34px; }
+  .admin-side { display: flex; flex-direction: column; gap: 12px; }
+  .admin-side .browser img { aspect-ratio: 1440 / 420; object-position: 50% 62%; }
+  .label { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; margin-top: 10px; }
+
+  /* 8 menu data */
+  .data { display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; margin-top: 34px; }
+  .chart { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 28px 36px; }
+  .chart h3 { font-size: 21px; font-weight: 700; margin-bottom: 18px; }
+  .rng { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 18px; height: 66px; font-size: 18px; font-weight: 600; }
+  .rng small { display: block; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .rng .track { position: relative; height: 40px; direction: ltr; border-inline: 1px solid var(--line); background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
+  .rng .bar { position: absolute; top: 12px; height: 16px; border-radius: 99px; background: var(--sham); }
+  .rng .bar.grill { background: var(--ember); }
+  .rng .bar::after {
+    content: attr(data-label); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+    font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  }
+  .rng .bar.in { top: 7px; height: 26px; }
+  .rng .bar.in::after { left: 14px; color: #fff; font-size: 15px; }
+  .axis { display: grid; grid-template-columns: 210px 1fr; gap: 18px; margin-top: 4px; }
+  .axis div { display: flex; justify-content: space-between; direction: ltr; font-size: 13px; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px; }
+  .tile b { display: block; font-size: 58px; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--sham); }
+  .tile span { display: block; font-size: 17px; color: var(--muted); margin-top: 12px; font-weight: 500; }
+  .tile.wide { grid-column: 1 / -1; }
+  .catbar { display: flex; height: 44px; border-radius: 12px; overflow: hidden; margin-top: 4px; }
+  .catbar div { display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 600; }
+
+  /* 9 platform */
+  .plat { display: grid; grid-template-columns: 1fr 1fr 330px; gap: 30px; margin-top: 40px; align-items: start; }
+  .also { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 22px; }
+  .also .tag { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .also .tag i { width: 10px; height: 10px; border-radius: 50%; background: #22C55E; }
+  .also h4 { font-size: 24px; margin-top: 8px; color: var(--coffee); }
+  .also .shot { margin-top: 14px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .also .shot img { display: block; width: 100%; aspect-ratio: 390 / 420; object-fit: cover; object-position: top; }
+  .also .nums { display: flex; gap: 10px; margin-top: 14px; }
+  .also .nums div { flex: 1; background: #F6EFEA; border-radius: 14px; padding: 10px 12px; text-align: center; font-size: 14px; color: var(--muted); }
+  .also .nums b { display: block; font-size: 26px; color: var(--coffee); }
+
+  /* 10 architecture */
+  .arch { display: grid; grid-template-columns: 1fr 100px 1.1fr 100px 1fr; align-items: center; margin-top: 60px; }
+  .node { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 26px; padding: 24px 26px; }
+  .node + .node { margin-top: 18px; }
+  .node b { display: flex; align-items: center; gap: 12px; font-size: 24px; }
+  .node span { display: block; color: rgba(255,255,255,.6); font-size: 16px; margin-top: 8px; line-height: 1.5; }
+  .node.core { background: var(--ember); color: #fff; border: 0; padding: 36px 30px; }
+  .node.core span { color: rgba(255,255,255,.85); }
+  .wire { height: 3px; background: repeating-linear-gradient(to left, rgba(255,255,255,.4) 0 10px, transparent 10px 18px); position: relative; margin-inline: 10px; }
+  .wire::after { content: ''; position: absolute; left: -2px; top: -6px; border: 7px solid transparent; border-right-color: rgba(255,255,255,.6); }
+  .guards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 60px; }
+  .guard { border-top: 3px solid var(--ember); padding-top: 18px; }
+  .guard b { font-size: 21px; display: block; }
+  .guard span { color: rgba(255,255,255,.6); font-size: 16px; display: block; margin-top: 6px; line-height: 1.5; }
+
+  /* 11 close */
+  .close { align-items: center; justify-content: center; text-align: center; }
+  .close h2 { font-size: 72px; margin-top: 30px; }
+  .close .url { margin-top: 34px; display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .close .url .chip { font-size: 22px; direction: ltr; }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<section class="slide dark cover">
+  <div class="cover-text">
+    <div class="cover-logo"><svg data-mark></svg> Scanly <span class="x">×</span> مشويات الشام</div>
+    <h1>منيو الشام على الموبايل<span>والطلب يوصل المطعم في ثانية</span></h1>
+    <p class="lead">الزبون يمسح الـ QR على الترابيزة، يختار المشكل والشاورما، ويبعت طلبه.. والمطعم يستلمه ويحدّث حالته من لوحة تحكم.</p>
+    <div class="chips">
+      <span class="chip"><i data-ic="skewer" data-s="22"></i>مشويات على الفحم</span>
+      <span class="chip"><i data-ic="wrap" data-s="22"></i>شاورما</span>
+      <span class="chip"><i data-ic="phone" data-s="22"></i>بدون تطبيق</span>
+    </div>
+  </div>
+  <div class="cover-art">
+    <div class="ember"></div>
+    <div class="phone p1"><img src="shots/home.png" alt=""></div>
+    <div class="phone p2"><img src="shots/tracking.png" alt=""></div>
+  </div>
+</section>
+
+<!-- Journey -->
+<section class="slide">
+  <h2>من الترابيزة للفحم في خمس خطوات</h2>
+  <p class="sub">رحلة زبون مشويات الشام</p>
+  <div class="flow">
+    <div class="step"><span class="num">1</span><div class="orb"><svg data-mark data-dark style="width:70px;height:70px"></svg></div><b>يمسح الـ QR</b><span>رقم الترابيزة بيتسجل لوحده</span></div>
+    <div class="step"><span class="num">2</span><div class="orb"><i data-ic="skewer" data-s="70"></i></div><b>يتصفح المنيو</b><span>مشويات وشاورما ومشروبات</span></div>
+    <div class="step"><span class="num">3</span><div class="orb"><i data-ic="bag" data-s="70"></i></div><b>يختار الحجم</b><span>ربع أو نص أو كيلو</span></div>
+    <div class="step hl"><span class="num">4</span><div class="orb"><i data-ic="chat" data-s="70"></i></div><b>يبعت الطلب</b><span>للمطعم وعلى واتساب</span></div>
+    <div class="step"><span class="num">5</span><div class="orb"><i data-ic="flame" data-s="70"></i></div><b>يتابعه على النار</b><span>الحالة بتتحدث لوحدها</span></div>
+  </div>
+  <div class="nots">
+    <div class="no"><em>✓</em>من غير تحميل تطبيق</div>
+    <div class="no"><em>✓</em>من غير تسجيل حساب</div>
+    <div class="no"><em>✓</em>السلة بتتحفظ لو قفل الصفحة</div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Customer screens -->
+<section class="slide">
+  <h2>منيو الشام في إيد الزبون</h2>
+  <p class="sub">بألوان المطعم: أخضر الشام وبرتقالي الفحم</p>
+  <div class="row-phones">
+    <div><div class="phone"><img src="shots/home.png" alt=""></div><p class="cap">المنيو<small>3 تصنيفات وبحث</small></p></div>
+    <div><div class="phone"><img src="shots/product.png" alt=""></div><p class="cap">المشكل<small>ربع · نص · كيلو</small></p></div>
+    <div><div class="phone"><img src="shots/checkout.png" alt=""></div><p class="cap">إتمام الطلب<small>ترابيزة 7 · كاش</small></p></div>
+    <div><div class="phone"><img src="shots/receipt.png" alt=""></div><p class="cap">الفاتورة<small>مراجعة قبل الإرسال</small></p></div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- One real order -->
+<section class="slide">
+  <h2>طلب حقيقي من ترابيزة 7</h2>
+  <p class="sub">السيرفر هو اللي بيحسب السعر، مش الموبايل</p>
+  <div class="order">
+    <div>
+      <div class="stack" id="stack"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="ticket">
+      <div class="big">480<small>ج.م</small></div>
+      <div class="meta">
+        <div><i data-ic="utensils" data-s="28"></i><span><small>النوع</small>داخل المكان</span></div>
+        <div><i data-ic="note" data-s="28"></i><span><small>الترابيزة</small>7 من الـ QR</span></div>
+        <div><i data-ic="cash" data-s="28"></i><span><small>الدفع</small>كاش</span></div>
+        <div><i data-ic="flame" data-s="28"></i><span><small>الحالة</small>بيتحضّر</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Tracking -->
+<section class="slide">
+  <div class="split">
+    <div style="flex:1">
+      <h2>الزبون شايف طلبه<br>وهو على الفحم</h2>
+      <p class="sub">رقم طلب ولينك متابعة بيتحدّث كل ثواني</p>
+      <div class="pipeline">
+        <div class="pipe"><span class="dot" style="background:#E4EDE6"><i data-ic="note" data-s="30"></i></span><div><b>جديد</b><span>وصل للمطعم مع صوت تنبيه</span></div></div>
+        <div class="pipe"><span class="dot" style="background:var(--ember-soft)"><i data-ic="flame" data-s="30"></i></span><div><b>بيتحضّر</b><span>المشكل على النار</span></div></div>
+        <div class="pipe"><span class="dot" style="background:#DCEFE2"><i data-ic="check" data-s="30"></i></span><div><b>جاهز</b><span>الزبون يعرف فوراً</span></div></div>
+      </div>
+      <div class="pills">
+        <span class="fpill"><span class="pulse"></span>تابع طلبك #1</span>
+        <span class="fpill light"><i data-ic="sparkle" data-s="22"></i>اطلب تاني</span>
+      </div>
+    </div>
+    <div class="phone"><img src="shots/tracking.png" alt=""></div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Options -->
+<section class="slide">
+  <h2>إعدادات الشام النهاردة</h2>
+  <p class="sub">كل مطعم بيفعّل اللي يناسبه بضغطة</p>
+  <div class="opts">
+    <div class="opt-card">
+      <h3>نوع الطلب</h3>
+      <div class="opt"><span class="ico"><i data-ic="utensils" data-s="30"></i></span><span>داخل المكان<span class="tag">برقم الترابيزة من الـ QR تلقائياً</span></span><span class="tog"></span></div>
+      <div class="opt"><span class="ico"><i data-ic="bag" data-s="30"></i></span>استلام من الكاشير<span class="tog"></span></div>
+      <div class="opt"><span class="ico"><i data-ic="takeaway" data-s="30"></i></span>تيك أواي<span class="tog"></span></div>
+    </div>
+    <div class="opt-card">
+      <h3>طرق الدفع</h3>
+      <div class="opt"><span class="ico"><i data-ic="cash" data-s="30"></i></span>كاش<span class="tog"></span></div>
+      <div class="opt"><span class="ico"><i data-ic="wallet" data-s="30"></i></span><span>InstaPay<span class="tag">الزبون يبعت سكرين التحويل على واتساب</span></span><span class="tog"></span></div>
+      <div class="opt is-off"><span class="ico"><i data-ic="phone" data-s="30"></i></span>فودافون كاش<span class="tog off"></span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Restaurant admin -->
+<section class="slide">
+  <h2>لوحة تحكم مشويات الشام</h2>
+  <p class="sub">الطلبات والمنيو والـ QR والهوية في مكان واحد</p>
+  <div class="admin-grid">
+    <div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/admin-orders.png" alt=""></div>
+      <p class="label"><i data-ic="bag" data-s="22"></i>طلب ترابيزة 7 وصل.. وزرار «جاهز للاستلام» بضغطة</p>
+    </div>
+    <div class="admin-side">
+      <div><div class="browser"><img src="shots/admin-menu.png" alt=""></div><p class="label"><i data-ic="utensils" data-s="22"></i>الأصناف والأحجام والأسعار</p></div>
+      <div><div class="browser"><img src="shots/admin-qr.png" alt=""></div><p class="label"><i data-ic="printer" data-s="22"></i>QR لكل ترابيزة جاهز للطباعة</p></div>
+      <div><div class="browser"><img src="shots/admin-settings.png" alt=""></div><p class="label"><i data-ic="palette" data-s="22"></i>اللوجو والألوان ومواعيد العمل</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Menu data -->
+<section class="slide">
+  <h2>منيو الشام بالأرقام</h2>
+  <p class="sub">أسعار كل صنف من أصغر حجم لأكبر حجم</p>
+  <div class="data">
+    <div class="chart">
+      <h3>نطاق السعر لكل صنف (ج.م)</h3>
+      <div id="ranges"></div>
+      <div class="axis"><span></span><div><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span></div></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><b>5</b><span>أصناف</span></div>
+      <div class="tile"><b>12</b><span>حجم وسعر</span></div>
+      <div class="tile wide"><span style="margin:0 0 12px">الأصناف في كل تصنيف</span><div class="catbar" id="catbar"></div></div>
+      <div class="tile wide" style="display:flex;align-items:center;gap:18px"><span style="margin:0;flex:1">ألوان الهوية</span><i style="width:54px;height:54px;border-radius:14px;background:#14532D"></i><i style="width:54px;height:54px;border-radius:14px;background:#EA580C"></i></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Platform + Dopa -->
+<section class="slide">
+  <h2>والشام مش لوحده على المنصة</h2>
+  <p class="sub">لوحة Scanly بتدير كل المطاعم وإعداداتها</p>
+  <div class="plat">
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/super.png" alt=""></div><p class="cap">كل المطاعم وأرقامها</p></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/platform.png" alt=""></div><p class="cap">إعدادات المنصة<small>الرابط العام · الدعم · قيم المطعم الجديد</small></p></div>
+    <div class="also">
+      <span class="tag"><i></i>شغال كمان</span>
+      <h4>Dopa Beans</h4>
+      <div class="shot"><img src="shots/dopa-home.png" alt=""></div>
+      <div class="nums"><div><b>112</b>منتج</div><div><b>14</b>تصنيف</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Under the hood -->
+<section class="slide dark">
+  <h2>تحت الغطاء</h2>
+  <p class="sub">خفيف وسريع ومن غير أي مكتبات خارجية</p>
+  <div class="arch">
+    <div>
+      <div class="node"><b><i data-ic="phone" data-s="26"></i>منيو الزبون</b><span>صفحة موبايل خفيفة</span></div>
+      <div class="node"><b><i data-ic="gear" data-s="26"></i>لوحة الإدارة</b><span>للمطعم وللمنصة</span></div>
+    </div>
+    <div class="wire"></div>
+    <div class="node core"><b><i data-ic="bolt" data-s="30"></i>سيرفر Node.js</b><span>بيحسب الأسعار ويحفظ الطلبات ويتحقق من الصلاحيات</span></div>
+    <div class="wire"></div>
+    <div>
+      <div class="node"><b><i data-ic="folder" data-s="26"></i>قاعدة بيانات SQLite</b><span>ملف واحد سهل النسخ</span></div>
+      <div class="node"><b><i data-ic="chat" data-s="26"></i>واتساب المطعم</b><span>الطلب يوصل جاهز</span></div>
+    </div>
+  </div>
+  <div class="guards">
+    <div class="guard"><b>السعر من السيرفر</b><span>الزبون ميقدرش يغيّر سعر الكيلو</span></div>
+    <div class="guard"><b>حد للطلبات</b><span>ضد الطلبات الوهمية المتكررة</span></div>
+    <div class="guard"><b>كل مطعم في حاله</b><span>الشام مايشوفش طلبات Dopa</span></div>
+    <div class="guard"><b>16 اختبار</b><span>بيعدّوا كلهم قبل أي تحديث</span></div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly × الشام</span><span data-n></span></div>
+</section>
+
+<!-- Close -->
+<section class="slide dark close">
+  <svg data-mark style="width:96px;height:96px"></svg>
+  <h2>منيو الشام جاهز للتجربة</h2>
+  <p class="sub">امسح، اطلب، تابع</p>
+  <div class="url">
+    <span class="chip"><i data-ic="skewer" data-s="22"></i>/m/alsham</span>
+    <span class="chip"><i data-ic="gear" data-s="22"></i>/admin</span>
+  </div>
+</section>
+
+<script src="../../public/js/icons.js"></script>
+<script>
+  const mark = c => `<rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="${c}" stroke-width="3"/><rect x="9" y="9" width="10" height="10" rx="3" fill="${c}"/>`;
+  document.querySelectorAll('svg[data-mark]').forEach(s => {
+    const onLight = s.hasAttribute('data-dark') || !s.closest('.dark');
+    s.setAttribute('viewBox', '0 0 28 28');
+    s.innerHTML = mark(onLight ? '#14532D' : '#F7C21B');
+  });
+  document.querySelectorAll('i[data-ic]').forEach(i => { i.outerHTML = window.VivIcon(i.dataset.ic, Number(i.dataset.s || 22)); });
+
+  // Slide numbers.
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    const n = s.querySelector('[data-n]');
+    if (n) n.textContent = String(i + 1).padStart(2, '0');
+  });
+
+  // One real order (#1, table 7): line totals from the server receipt.
+  const LINES = [
+    { name: 'مشكل مشويات الشام', note: '×1 · ربع كيلو', total: 220, color: '#EA580C' },
+    { name: 'شاورما لحم سوري', note: '×2 · عادي', total: 190, color: '#14532D' },
+    { name: 'عيران لبن مثلج', note: '×2 · كوب', total: 70, color: '#7FA58A' },
+  ];
+  const sum = LINES.reduce((s, l) => s + l.total, 0);
+  document.getElementById('stack').innerHTML = LINES.map(l =>
+    `<div style="flex:${l.total};background:${l.color}"><b>${l.total}</b><span>${Math.round(l.total / sum * 100)}%</span></div>`).join('');
+  document.getElementById('legend').innerHTML = LINES.map(l =>
+    `<div class="lg"><i style="background:${l.color}"></i>${l.name} <small>${l.note}</small><b>${l.total} ج.م</b></div>`).join('');
+
+  // Price range per product (live Al-Sham menu).
+  const MAXP = 800;
+  const PRODUCTS = [
+    { n: 'مشكل مشويات الشام', c: 'ربع · نص · كيلو', lo: 220, hi: 790, grill: true },
+    { n: 'كفتة ضاني على الفحم', c: 'ربع · نص', lo: 195, hi: 370, grill: true },
+    { n: 'شاورما لحم سوري', c: '3 أحجام', lo: 95, hi: 165 },
+    { n: 'شاورما فراخ سبايسي', c: 'حجمين', lo: 85, hi: 120 },
+    { n: 'عيران لبن مثلج', c: 'كوب', lo: 35, hi: 35 },
+  ];
+  document.getElementById('ranges').innerHTML = PRODUCTS.map(p => {
+    const left = p.lo / MAXP * 100, width = Math.max((p.hi - p.lo) / MAXP * 100, 1.6);
+    return `<div class="rng"><span>${p.n}<small>${p.c}</small></span><div class="track"><div class="bar ${p.grill ? 'grill' : ''} ${width > 40 ? 'in' : ''}" data-label="${p.lo === p.hi ? p.lo : `${p.lo} – ${p.hi}`}" style="left:${left}%;width:${width}%"></div></div></div>`;
+  }).join('');
+
+  const CATS = [['المشويات', 2, '#EA580C'], ['الشاورما', 2, '#14532D'], ['المشروبات', 1, '#7FA58A']];
+  document.getElementById('catbar').innerHTML = CATS.map(([n, v, c]) => `<div style="flex:${v};background:${c}">${n} ${v}</div>`).join('');
+
+  // Single-slide mode for rendering: brief.html#3
+  const n = Number(location.hash.slice(1));
+  if (n) {
+    document.body.classList.add('single');
+    document.querySelectorAll('.slide')[n - 1].classList.add('on');
+  }
+</script>
+</body>
+</html>

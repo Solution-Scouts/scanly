@@ -168,6 +168,31 @@
   .guard b { font-size: 21px; display: block; }
   .guard span { color: rgba(255,255,255,.6); font-size: 16px; display: block; margin-top: 6px; line-height: 1.5; }
 
+  /* brands */
+  .brand-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px; }
+  .brand-card { background: var(--b); border-radius: 30px; padding: 30px 34px; display: flex; gap: 32px; align-items: center; color: #fff; height: 560px; overflow: hidden; }
+  .brand-card .phone { width: 250px; align-self: flex-start; margin-top: 10px; }
+  .brand-card .phone img { aspect-ratio: 390 / 720; }
+  .brand-info b { font-size: 34px; display: block; }
+  .brand-info > span { display: block; color: rgba(255,255,255,.7); font-size: 19px; margin-top: 4px; }
+  .brand-ics { display: flex; gap: 12px; margin-top: 28px; color: var(--a); }
+  .brand-ics svg { background: rgba(255,255,255,.1); border-radius: 14px; padding: 10px; box-sizing: content-box; }
+  .sw { display: flex; gap: 10px; margin-top: 22px; }
+  .sw i { width: 40px; height: 40px; border-radius: 12px; border: 2px solid rgba(255,255,255,.35); }
+  .brand-info dl { display: flex; gap: 34px; margin-top: 30px; }
+  .brand-info dd { font-size: 46px; font-weight: 700; line-height: 1; }
+  .brand-info dt { color: rgba(255,255,255,.65); font-size: 16px; margin-top: 6px; }
+  .brand-info dl div { display: flex; flex-direction: column-reverse; }
+  .bcard { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); border-inline-start: 8px solid var(--b); border-radius: 22px; padding: 22px 26px; }
+  .bcard h4 { font-size: 22px; color: var(--b); }
+  .bcard dl { display: flex; gap: 36px; margin-top: 12px; }
+  .bcard dl div { display: flex; align-items: baseline; gap: 8px; }
+  .bcard dd { font-size: 38px; font-weight: 700; color: var(--ink); }
+  .bcard dt { font-size: 16px; color: var(--muted); }
+  .bcard .mini { margin-top: 12px; }
+  .bcard .mini .bar-row { grid-template-columns: 170px 1fr 24px; height: 28px; font-size: 15px; }
+  .bcard .mini .fill { background: var(--b); }
+
   /* 10 close */
   .close { align-items: center; justify-content: center; text-align: center; }
   .close h2 { font-size: 72px; margin-top: 30px; }
@@ -185,14 +210,14 @@
     <p class="lead">منصة واحدة تخدم أكتر من مطعم وكافيه: العميل يمسح الكود، يختار، ويبعت طلبه.. والمطعم يتابعه من لوحة تحكم.</p>
     <div class="chips">
       <span class="chip"><i data-ic="globe" data-s="22"></i>عربي و English</span>
-      <span class="chip"><i data-ic="building" data-s="22"></i>متعدد المطاعم</span>
+      <span class="chip"><i data-ic="building" data-s="22"></i>براندين شغالين</span>
       <span class="chip"><i data-ic="phone" data-s="22"></i>بدون تطبيق</span>
     </div>
   </div>
   <div class="cover-art">
     <svg class="qr" data-qr></svg>
     <div class="phone p1"><img src="shots/menu-home.png" alt=""></div>
-    <div class="phone p2"><img src="shots/receipt.png" alt=""></div>
+    <div class="phone p2"><img src="shots/alsham-home.png" alt=""></div>
   </div>
 </section>
 
@@ -225,6 +250,33 @@
     <div><div class="phone"><img src="shots/checkout.png" alt=""></div><p class="cap">إتمام الطلب<small>النوع والدفع</small></p></div>
     <div><div class="phone"><img src="shots/receipt.png" alt=""></div><p class="cap">الفاتورة<small>مراجعة قبل الإرسال</small></p></div>
   </div>
+</section>
+
+<!-- Brands -->
+<section class="slide brands">
+  <h2>براندين على نفس المنصة</h2>
+  <p class="sub">كل مطعم بألوانه وأيقوناته ومنيوه.. والسيستم واحد</p>
+  <div class="brand-pair">
+    <div class="brand-card" style="--b:#3D1C12;--a:#E8833A">
+      <div class="phone"><img src="shots/menu-home.png" alt=""></div>
+      <div class="brand-info">
+        <b>Dopa Beans</b><span>كافيه ومشروبات</span>
+        <div class="brand-ics"><i data-ic="coffee" data-s="30"></i><i data-ic="iced" data-s="30"></i><i data-ic="drink" data-s="30"></i><i data-ic="cake" data-s="30"></i></div>
+        <div class="sw"><i style="background:#3D1C12"></i><i style="background:#E8833A"></i></div>
+        <dl><div><dt>منتج</dt><dd>112</dd></div><div><dt>تصنيف</dt><dd>14</dd></div></dl>
+      </div>
+    </div>
+    <div class="brand-card" style="--b:#14532D;--a:#EA580C">
+      <div class="phone"><img src="shots/alsham-home.png" alt=""></div>
+      <div class="brand-info">
+        <b>مشويات الشام</b><span>مشويات وشاورما على الفحم</span>
+        <div class="brand-ics"><i data-ic="skewer" data-s="30"></i><i data-ic="wrap" data-s="30"></i><i data-ic="drink" data-s="30"></i><i data-ic="flame" data-s="30"></i></div>
+        <div class="sw"><i style="background:#14532D"></i><i style="background:#EA580C"></i></div>
+        <dl><div><dt>منتج</dt><dd>5</dd></div><div><dt>تصنيف</dt><dd>3</dd></div></dl>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly</span><span></span></div>
 </section>
 
 <!-- 4 · After ordering -->
@@ -290,9 +342,9 @@
 <!-- 7 · Platform -->
 <section class="slide">
   <h2>لوحة المنصة</h2>
-  <p class="sub">صاحب Scanly يضيف المطاعم ويتابعها كلها</p>
+  <p class="sub">صاحب Scanly يضيف المطاعم ويتابعها، ويظبط إعدادات المنصة نفسها</p>
   <div class="two-browsers">
-    <div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/admin-login.png" alt=""></div><p class="cap">تسجيل الدخول</p></div>
+    <div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/admin-platform.png" alt=""></div><p class="cap">إعدادات المنصة<small>رابط الـ QR والدعم والقيم الافتراضية وكلمة السر</small></p></div>
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="shots/admin-super.png" alt=""></div><p class="cap">كل المطاعم وأرقامها</p></div>
   </div>
   <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly</span><span>07</span></div>
@@ -300,19 +352,27 @@
 
 <!-- 8 · Data -->
 <section class="slide">
-  <h2>منيو حقيقي شغال: Dopa Beans</h2>
-  <p class="sub">اتنقل أوتوماتيك من موقعهم بالألوان والمنتجات</p>
+  <h2>المطعمين بالأرقام</h2>
+  <p class="sub">منيو Dopa Beans اتنقل أوتوماتيك من موقعهم بالألوان والمنتجات</p>
   <div class="data">
     <div class="chart">
-      <h3>عدد المنتجات في كل تصنيف</h3>
+      <h3>Dopa Beans: المنتجات في كل تصنيف</h3>
       <div id="bars"></div>
     </div>
     <div class="tiles">
-      <div class="tile"><b>112</b><span>منتج</span></div>
-      <div class="tile"><b>14</b><span>تصنيف</span></div>
-      <div class="tile"><b>28</b><span>مسحة QR</span></div>
-      <div class="tile"><span style="margin:0 0 14px">ألوان الهوية</span><div style="display:flex;gap:10px"><i style="width:54px;height:54px;border-radius:14px;background:#3D1C12"></i><i style="width:54px;height:54px;border-radius:14px;background:#E8833A"></i></div></div>
-      <div class="tile wide"><span>15 ج.م</span><div class="range"></div><span>195 ج.م</span></div>
+      <div class="bcard" style="--b:#3D1C12;--a:#E8833A">
+        <h4>Dopa Beans</h4>
+        <dl><div><dd>112</dd><dt>منتج</dt></div><div><dd>14</dd><dt>تصنيف</dt></div><div><dd><bdi dir="ltr">15–195</bdi></dd><dt>ج.م</dt></div></dl>
+      </div>
+      <div class="bcard" style="--b:#14532D;--a:#EA580C">
+        <h4>مشويات الشام</h4>
+        <dl><div><dd>5</dd><dt>منتجات</dt></div><div><dd>3</dd><dt>تصنيفات</dt></div><div><dd><bdi dir="ltr">35–790</bdi></dd><dt>ج.م</dt></div></dl>
+        <div class="mini">
+          <div class="bar-row"><span>المشويات على الفحم</span><div class="track"><div class="fill" style="width:100%"></div></div><b>2</b></div>
+          <div class="bar-row"><span>ساندوتشات الشاورما</span><div class="track"><div class="fill" style="width:100%"></div></div><b>2</b></div>
+          <div class="bar-row"><span>المشروبات</span><div class="track"><div class="fill" style="width:50%"></div></div><b>1</b></div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly</span><span>08</span></div>
@@ -339,7 +399,7 @@
     <div class="guard"><b>السعر من السيرفر</b><span>العميل ميقدرش يغيّر سعر</span></div>
     <div class="guard"><b>حد للطلبات</b><span>ضد الطلبات الوهمية المتكررة</span></div>
     <div class="guard"><b>كل مطعم في حاله</b><span>مفيش مطعم يشوف طلبات غيره</span></div>
-    <div class="guard"><b>14 اختبار</b><span>بيعدّوا كلهم قبل أي تحديث</span></div>
+    <div class="guard"><b>16 اختبار</b><span>بيعدّوا كلهم قبل أي تحديث</span></div>
   </div>
   <div class="foot"><span class="brandlet"><svg data-mark></svg>Scanly</span><span>09</span></div>
 </section>
@@ -381,6 +441,12 @@
   const max = Math.max(...CATS.map(c => c[1]));
   document.getElementById('bars').innerHTML = CATS.map(([n, v], i) =>
     `<div class="bar-row ${i < 2 ? 'top' : ''}"><span>${n}</span><div class="track"><div class="fill" style="width:${v / max * 100}%"></div></div><b>${v}</b></div>`).join('');
+
+  // Page numbers follow slide order.
+  document.querySelectorAll('.slide').forEach((sl, i) => {
+    const num = sl.querySelector('.foot > span:last-child');
+    if (num) num.textContent = String(i + 1).padStart(2, '0');
+  });
 
   // Single-slide mode for rendering: brief.html#3
   const n = Number(location.hash.slice(1));
