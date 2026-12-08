@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const { db, UPLOADS_DIR, hashPassword, verifyPassword } = require('./db');
 const { qrSvg } = require('./qr');
 const { isRestaurantOpen, isValidTime, handlePublicOrderRoutes, handleAdminOrderRoutes } = require('./orders');
+const { getSettings, handlePlatformRoutes } = require('./platform');
 
 const PORT = Number(process.env.PORT || 3500);
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -284,10 +285,12 @@ async function handleApi(req, res, url) {
   if (!user) return sendError(res, 401, 'Unauthorized');
 
   if (await handleAdminOrderRoutes(req, res, url, user, routeHelpers)) return;
+  if (await handlePlatformRoutes(req, res, url, user, routeHelpers)) return;
 
   // Network info for QR links
   if (pathname === '/api/admin/network' && method === 'GET') {
-    return sendJson(res, 200, { ips: getLocalIps(), port: PORT });
+    const { public_url, support_whatsapp } = getSettings();
+    return sendJson(res, 200, { ips: getLocalIps(), port: PORT, public_url, support_whatsapp });
   }
 
   // Image Upload (base64 dataUrl)
@@ -335,20 +338,23 @@ async function handleApi(req, res, url) {
       return sendError(res, 409, 'اسم مستخدم الأدمن مستخدم بالفعل');
     }
 
+    const defaults = getSettings();
     db.exec('BEGIN');
     try {
       const restId = db.prepare(`
-        INSERT INTO restaurants (slug, name_ar, name_en, tagline_ar, tagline_en, primary_color, accent_color, whatsapp)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO restaurants (slug, name_ar, name_en, tagline_ar, tagline_en, primary_color, accent_color, whatsapp, currency_ar, currency_en)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         slug,
         nameAr,
         nameEn,
         String(body.tagline_ar || ''),
         String(body.tagline_en || ''),
-        String(body.primary_color || '#1E293B'),
-        String(body.accent_color || '#D97706'),
-        String(body.whatsapp || '')
+        String(body.primary_color || defaults.default_primary),
+        String(body.accent_color || defaults.default_accent),
+        String(body.whatsapp || ''),
+        defaults.default_currency_ar,
+        defaults.default_currency_en
       ).lastInsertRowid;
 
       db.prepare(`

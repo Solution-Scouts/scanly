@@ -246,7 +246,7 @@ function seedIfEmpty() {
 
   insertUser.run('alsham', hashPassword('1234'), 'أدمن مشويات الشام', 'owner', r2);
 
-  const c2_grill = insertCat.run(r2, 'المشويات على الفحم', 'Charcoal Grills', '🔥', 1).lastInsertRowid;
+  const c2_grill = insertCat.run(r2, 'المشويات على الفحم', 'Charcoal Grills', '🍢', 1).lastInsertRowid;
   const c2_shaw = insertCat.run(r2, 'ساندوتشات الشاورما', 'Shawarma', '🌯', 2).lastInsertRowid;
   const c2_drinks = insertCat.run(r2, 'المشروبات', 'Beverages', '🥤', 3).lastInsertRowid;
 

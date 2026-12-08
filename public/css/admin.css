@@ -408,3 +408,32 @@ input[type="color"] { padding: 3px; height: 42px; cursor: pointer; }
   .topbar-actions { flex-wrap: nowrap; }
   .page { padding-top: 24px; }
 }
+
+/* ---------- Platform settings ---------- */
+.topnav { display: flex; gap: 4px; margin-inline-end: auto; margin-inline-start: 18px; }
+.topnav button {
+  display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.62);
+  padding: 8px 12px; border-radius: 8px;
+}
+.topnav button:hover { color: #fff; background: rgba(255,255,255,.07); }
+.topnav button.on { color: #fff; background: rgba(255,255,255,.12); }
+.set-page { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--card-shadow); }
+.set-row { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 32px; padding: 26px 28px; }
+.set-row + .set-row, .set-page > form + .set-row { border-top: 1px solid var(--border); }
+.set-head h3 { font-size: 16px; font-weight: 700; }
+.set-head p { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; max-width: 34ch; }
+.set-fields { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.set-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.set-fields small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.set-fields input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+.set-preview { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.set-preview span { color: var(--text); font-weight: 600; background: var(--surface-2); padding: 2px 8px; border-radius: 6px; }
+.set-save { display: flex; justify-content: flex-end; padding: 0 28px 24px; }
+.set-actions { display: flex; justify-content: flex-start; }
+@media (max-width: 760px) {
+  .set-row { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
+  .set-save { padding: 0 20px 20px; }
+  .topnav { margin-inline-start: 0; order: 3; flex-basis: 100%; }
+  .set-2 { grid-template-columns: 1fr; }
+}

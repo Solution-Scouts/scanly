@@ -240,7 +240,59 @@ async function run() {
     res = await cancelOrder('ZZZZZZZZ');
     assert.strictEqual(res.status, 404);
 
-    console.log('All 14 Scanly integration tests passed!');
+    // 15. Platform settings: super-only, validated, applied to new restaurants and network info
+    const superH = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
+    res = await fetch(`${base}/api/super/settings`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+    assert.strictEqual(res.status, 403, 'owners cannot read platform settings');
+    res = await fetch(`${base}/api/super/settings`, { method: 'PUT', headers: superH, body: JSON.stringify({ public_url: 'javascript:alert(1)' }) });
+    assert.strictEqual(res.status, 400, 'public_url must be http(s)');
+    res = await fetch(`${base}/api/super/settings`, { method: 'PUT', headers: superH, body: JSON.stringify({ default_primary: 'red' }) });
+    assert.strictEqual(res.status, 400, 'colors must be #RRGGBB');
+    res = await fetch(`${base}/api/super/settings`, {
+      method: 'PUT',
+      headers: superH,
+      body: JSON.stringify({
+        public_url: 'https://menu.example.com/', support_whatsapp: '+20 100 000 0009',
+        default_primary: '#112233', default_accent: '#AA5500', default_currency_ar: 'ر.س', default_currency_en: 'SAR',
+      }),
+    });
+    assert.strictEqual(res.status, 200);
+    const { settings } = await res.json();
+    assert.strictEqual(settings.public_url, 'https://menu.example.com', 'trailing slash trimmed');
+    assert.strictEqual(settings.support_whatsapp, '201000000009', 'phone normalised to digits');
+    res = await fetch(`${base}/api/admin/network`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+    const net = await res.json();
+    assert.strictEqual(net.public_url, 'https://menu.example.com');
+    assert.strictEqual(net.support_whatsapp, '201000000009');
+    res = await fetch(`${base}/api/super/restaurants`, {
+      method: 'POST', headers: superH,
+      body: JSON.stringify({ name_ar: 'افتراضي', slug: 'defaults', owner_username: 'defaults', owner_password: '12345678' }),
+    });
+    const { restaurant: defRest } = await res.json();
+    assert.strictEqual(defRest.primary_color, '#112233');
+    assert.strictEqual(defRest.currency_en, 'SAR');
+
+    // 16. Change own password: current required, min length, other sessions revoked
+    const pwH = { 'Content-Type': 'application/json', Authorization: `Bearer ${ownerToken}` };
+    res = await fetch(`${base}/api/auth/password`, { method: 'POST', headers: pwH, body: JSON.stringify({ current: 'wrong', next: 'newpass123' }) });
+    assert.strictEqual(res.status, 400, 'wrong current password rejected');
+    res = await fetch(`${base}/api/auth/password`, { method: 'POST', headers: pwH, body: JSON.stringify({ current: '5555', next: 'short' }) });
+    assert.strictEqual(res.status, 400, 'short password rejected');
+    const login2 = await (await fetch(`${base}/api/auth/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'testcafe', password: '5555' }),
+    })).json();
+    res = await fetch(`${base}/api/auth/password`, { method: 'POST', headers: pwH, body: JSON.stringify({ current: '5555', next: 'newpass123' }) });
+    assert.strictEqual(res.status, 200);
+    res = await fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${ownerToken}` } });
+    assert.strictEqual(res.status, 200, 'current session stays valid');
+    res = await fetch(`${base}/api/auth/me`, { headers: { Authorization: `Bearer ${login2.token}` } });
+    assert.strictEqual(res.status, 401, 'other sessions revoked');
+    res = await fetch(`${base}/api/auth/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'testcafe', password: 'newpass123' }),
+    });
+    assert.strictEqual(res.status, 200, 'new password works');
+
+    console.log('All 16 Scanly integration tests passed!');
   } finally {
     server.close();
     for (const f of [tmpDb, `${tmpDb}-wal`, `${tmpDb}-shm`]) {

@@ -39,6 +39,8 @@
     cash: '<rect x="2" y="6" width="20" height="12" rx="2.5" fill="currentColor" fill-opacity=".16"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/>',
     wallet: '<path d="M3 7a2 2 0 0 1 2-2h13v4" /><rect x="3" y="7" width="18" height="13" rx="2.5" fill="currentColor" fill-opacity=".16"/><path d="M16.5 13.5h.01M21 11h-4a2.5 2.5 0 0 0 0 5h4"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
+    skewer: '<path d="M3 21 21 3"/><rect x="5.6" y="13.9" width="4.6" height="4.6" rx="1.3" transform="rotate(-45 7.9 16.2)" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12" r="2.3" fill="currentColor" fill-opacity=".22"/><rect x="13.8" y="5.6" width="4.6" height="4.6" rx="1.3" transform="rotate(-45 16.1 7.9)" fill="currentColor" fill-opacity=".22"/>',
+    wrap: '<path d="M6 10h12l-4 11.5h-4z" fill="currentColor" fill-opacity=".18"/><path d="M6 10c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="m6.5 10 1.6-1.6L9.7 10l1.6-1.6L12.9 10l1.6-1.6L16 10l1.5-1.6"/><path d="M7.6 14.5h8.8"/>',
   };
 
   const MAP = {
@@ -61,7 +63,7 @@
     '☕': 'coffee',
     '🧊': 'iced',
     '🥐': 'cake', '🍰': 'cake',
-    '🍔': 'burger', '🌯': 'burger',
+    '🍔': 'burger', '🌯': 'wrap', '🥙': 'wrap', '🍢': 'skewer', '🍖': 'skewer',
     '💬': 'chat',
     '⚡': 'bolt',
     '🏢': 'building',

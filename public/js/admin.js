@@ -50,6 +50,8 @@
       openMenuTitle: 'فتح المنيو',
       deleteTitle: 'حذف المطعم',
       perRest: 'في المتوسط لكل مطعم',
+      navRests: 'المطاعم', navSettings: 'الإعدادات', settingsPageTitle: 'إعدادات المنصة',
+      settingsPageSub: 'إعدادات Scanly نفسها: اللينك والدعم والقيم الافتراضية وحسابك.', support: 'الدعم',
       demoQuick: 'دخول سريع للتجربة:',
       superAdmin: '⚡ Scanly Super Admin',
       logout: 'تسجيل خروج',
@@ -219,6 +221,8 @@
       openMenuTitle: 'Open menu',
       deleteTitle: 'Delete restaurant',
       perRest: 'avg per restaurant',
+      navRests: 'Restaurants', navSettings: 'Settings', settingsPageTitle: 'Platform settings',
+      settingsPageSub: 'Settings for Scanly itself: link, support, defaults and your account.', support: 'Support',
       demoQuick: 'Quick Demo Login:',
       superAdmin: '⚡ Scanly Super Admin',
       logout: 'Logout',
@@ -627,8 +631,12 @@
     clearBrandTheme();
     state.currentRestId = null;
     state.restData = null;
-    const { restaurants } = await api('/api/super/restaurants');
+    const [{ restaurants }, platform] = await Promise.all([
+      api('/api/super/restaurants'),
+      api('/api/super/settings').catch(() => ({ settings: null })),
+    ]);
     state.restaurants = restaurants;
+    state.platform = platform.settings;
     renderSuperDashboard();
   }
 
@@ -717,13 +725,20 @@
     app.innerHTML = `
       <header class="topbar">
         <span class="brand">${BRAND_MARK} Scanly <small>${t('platform')}</small></span>
+        <nav class="topnav">
+          <button class="${state.superView === 'settings' ? '' : 'on'}" data-view="list">${t('navRests')}</button>
+          <button class="${state.superView === 'settings' ? 'on' : ''}" data-view="settings">${ic('gear', 16)} ${t('navSettings')}</button>
+        </nav>
         <div class="topbar-actions">
           <span class="who">${esc(state.user.display_name || state.user.username)}</span>
           <button class="btn btn-ghost-dark btn-sm" id="lang-btn">${ic('globe', 16)} ${t('langSwitch')}</button>
           <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('logout')}</button>
         </div>
       </header>
-      <main class="page">
+      ${state.superView === 'settings' ? `<main class="page">
+        <div class="page-head"><div><h1>${t('settingsPageTitle')}</h1><p>${t('settingsPageSub')}</p></div></div>
+        <div id="platform-root"></div>
+      </main>` : `<main class="page">
         <div class="page-head">
           <div>
             <h1>${t('overviewTitle')}</h1>
@@ -743,11 +758,27 @@
           </label>
         </div>
         <div class="rest-list" id="rest-list">${restListHtml()}</div>
-      </main>
+      </main>`}
     `;
 
     document.getElementById('lang-btn').onclick = () => toggleLang(renderSuperDashboard);
     document.getElementById('logout-btn').onclick = logout;
+    document.querySelectorAll('.topnav [data-view]').forEach(b => {
+      b.onclick = () => {
+        state.superView = b.dataset.view;
+        renderSuperDashboard();
+      };
+    });
+    if (state.superView === 'settings') {
+      window.ScanlyPlatform.renderSettings(document.getElementById('platform-root'), {
+        api, esc, toast, lang: state.lang,
+        onSaved: settings => {
+          state.platform = settings;
+          state.network = { ...state.network, public_url: settings.public_url, support_whatsapp: settings.support_whatsapp };
+        },
+      });
+      return;
+    }
     document.getElementById('new-rest-btn').onclick = openNewRestaurantModal;
     document.getElementById('rest-search').oninput = e => {
       state.restSearch = e.target.value;
@@ -771,8 +802,8 @@
           <label class="field">${t('ownerPass')}<input name="owner_password" required value="1234"></label>
         </div>
         <div class="grid-2">
-          <label class="field">${t('primaryColor')}<input name="primary_color" type="color" value="#1e293b"></label>
-          <label class="field">${t('accentColor')}<input name="accent_color" type="color" value="#d97706"></label>
+          <label class="field">${t('primaryColor')}<input name="primary_color" type="color" value="${esc((state.platform && state.platform.default_primary) || '#1E293B')}"></label>
+          <label class="field">${t('accentColor')}<input name="accent_color" type="color" value="${esc((state.platform && state.platform.default_accent) || '#D97706')}"></label>
         </div>
         <label class="field">${t('waOptional')}<input name="whatsapp" dir="ltr" placeholder="2010xxxxxxxx"></label>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
@@ -836,6 +867,7 @@
         </div>
         <div class="topbar-actions">
           <a class="btn btn-primary btn-sm" href="/m/${esc(r.slug)}" target="_blank" rel="noopener">${ic('eye', 16)} ${t('previewMenu')}</a>
+          ${state.user.role !== 'superadmin' && state.network.support_whatsapp ? `<a class="btn btn-ghost-dark btn-sm" href="https://wa.me/${esc(state.network.support_whatsapp)}" target="_blank" rel="noopener">${ic('chat', 16)} ${t('support')}</a>` : ''}
           <button class="btn btn-ghost-dark btn-sm" id="lang-btn">${ic('globe', 16)} ${t('langSwitch')}</button>
           <button class="btn btn-ghost-dark btn-sm" id="logout-btn">${t('exit')}</button>
         </div>
@@ -1211,7 +1243,8 @@
     const r = state.restData.restaurant;
     const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const wifiOrigin = state.network.ips.length ? `http://${state.network.ips[0]}:${state.network.port}` : location.origin;
-    let baseUrl = `${isLocal ? wifiOrigin : location.origin}/m/${r.slug}`;
+    const origin = state.network.public_url || (isLocal ? wifiOrigin : location.origin);
+    let baseUrl = `${origin}/m/${r.slug}`;
     let tableNo = '';
     let qrUrl = baseUrl;
 
@@ -1245,7 +1278,7 @@
               <a class="btn btn-dark" href="${svgSrc}" download="qr-${esc(r.slug)}${tableNo ? '-t' + esc(tableNo) : ''}.svg">${t('downloadSvg')}</a>
               <button class="btn btn-ghost" id="copy-link">${t('copyLink')}</button>
             </div>
-            ${isLocal && state.network.ips.length ? `<div style="background:var(--pill-bg, rgba(249,195,1,0.12));color:var(--pill-fg, #fde047);border:1px solid var(--pill-border, rgba(249,195,1,0.25));padding:10px 12px;border-radius:10px;font-size:12.5px">${t('wifiTip')} (<b>${esc(wifiOrigin)}</b>) ${t('wifiTipEnd')}</div>` : ''}
+            ${isLocal && !state.network.public_url && state.network.ips.length ? `<div style="background:var(--pill-bg, rgba(249,195,1,0.12));color:var(--pill-fg, #fde047);border:1px solid var(--pill-border, rgba(249,195,1,0.25));padding:10px 12px;border-radius:10px;font-size:12.5px">${t('wifiTip')} (<b>${esc(wifiOrigin)}</b>) ${t('wifiTipEnd')}</div>` : ''}
           </div>
         </div>
       `;
@@ -1349,7 +1382,9 @@
         </div>
         <div><button class="btn btn-primary" type="submit">${t('saveChanges')}</button></div>
       </form>
+      <div id="pw-root" style="margin-top:18px"></div>
     `;
+    window.ScanlyPlatform.mountPassword(document.getElementById('pw-root'), { api, toast, lang: state.lang });
 
     document.getElementById('logo-file').onchange = async e => {
       const file = e.target.files[0];
